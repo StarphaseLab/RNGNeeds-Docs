@@ -36,7 +36,7 @@ RNGNeeds 包含四种类型的偏好设置。
 
 ---
 
-## Preferences 窗口
+## Preferences 窗口 {{ id: 'preferences-window' }}
 
 RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。要打开偏好设置窗口，请前往 **Editor Menu Bar &raquo; Edit &raquo; Preferences &raquo; RNGNeeds**。
 
@@ -88,7 +88,7 @@ RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。�
 
       ### Stored Drawer Settings（已保存的抽屉设置）
 
-      此部分显示有多少抽屉具有自定义外观，以及有多少抽屉保存了您的 UI 状态（请参阅[持久化抽屉设置](#持久化抽屉设置)）。每个按钮都会先请求确认，并将备份保存到 `UserSettings/Packages/com.starphaselab.rngneeds/Backups`。
+      此部分显示有多少抽屉具有自定义外观，以及有多少抽屉保存了您的 UI 状态（请参阅[持久化抽屉设置](#persistent-drawer-settings)）。每个按钮都会先请求确认，并将备份保存到 `UserSettings/Packages/com.starphaselab.rngneeds/Backups`。
 
       **Remove Unused...** - 在项目的场景、预制体和资源（Assets 文件夹以及本地或嵌入式包）中查找每个已保存的抽屉，并删除不再使用的抽屉设置。二进制序列化的文件无法扫描：如果存在此类文件，确认对话框会提示您，因为仅被这些文件使用的列表的设置也会被删除。
 
@@ -136,7 +136,7 @@ RNGNeeds v1.2 新增了一个使用 UI Toolkit 构建的 Inspector。它的外�
 
 ---
 
-## 持久化抽屉设置
+## 持久化抽屉设置 {{ id: 'persistent-drawer-settings' }}
 
 RNGNeeds 静默地单独追踪每个抽屉的偏好设置，让您在处理大量设计对象时保持井然有序。通过这种方式，您可以在设计 Probability Lists 时轻松更改抽屉的外观，之后再回来时设置保持不变。
 
