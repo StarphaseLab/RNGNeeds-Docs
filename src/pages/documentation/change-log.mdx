@@ -44,7 +44,7 @@ Drawer settings no longer live in `ProjectSettings/RNGNeedsSettings.asset`. They
 - **Shared appearance** (what your team sees): `ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json`
 - **Personal UI state** (foldouts and similar): `UserSettings/Packages/com.starphaselab.rngneeds/`, not committed
 
-The files are only written when something actually changes, so version control sees far fewer changes, and settings pulled from Git are merged in. **Your v1.1 settings migrate automatically** the first time you open the project, after a check that nothing is lost, and with a local backup. See <a href={PreferencesPage.Link + "#persistent-drawer-settings"}>Persistent Drawer Settings</a> for what to commit.
+The files are only written when something actually changes, so version control sees far fewer changes, and settings pulled from Git are merged in. **Your v1.1 settings migrate automatically** the first time RNGNeeds is used in the project with v1.2 (the first list shown in an Inspector, or the Preferences page), after a check that nothing is lost, and with a local backup. See <a href={PreferencesPage.Link + "#persistent-drawer-settings"}>Persistent Drawer Settings</a> for what to commit.
 
 ### Samples
 

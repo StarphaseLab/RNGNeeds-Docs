@@ -148,7 +148,7 @@ Only what differs from the defaults is stored, so a drawer you never changed add
 </Note>
 
 <Note>
-    **Upgrading from v1.1** - Drawer settings used to be stored in `ProjectSettings/RNGNeedsSettings.asset`. The first time you open the project with v1.2, RNGNeeds moves them to the new files automatically. Before that, it saves a copy of the old asset to `UserSettings/Packages/com.starphaselab.rngneeds/RNGNeedsSettings-v1.1-backup.asset`. It then checks that every drawer comes out exactly as before. If the check fails, the old settings are kept, drawer changes aren't saved in that session, and an error is logged: please report it to us. Teammates who migrate the same commit get identical files, so it's fine to commit the result once.
+    **Upgrading from v1.1** - Drawer settings used to be stored in `ProjectSettings/RNGNeedsSettings.asset`. The first time RNGNeeds is used in a project with v1.2 (the first list shown in an Inspector, the Preferences page or the Welcome window), it moves them to the new files automatically. Before that, it saves a copy of the old asset to `UserSettings/Packages/com.starphaselab.rngneeds/RNGNeedsSettings-v1.1-backup.asset`. It then checks that every drawer comes out exactly as before. If the check fails, the old settings are kept, drawer changes aren't saved in that session, and an error is logged: please report it to us. Teammates who migrate the same commit get identical files, so it's fine to commit the result once.
 </Note>
 
 ---
