@@ -1,5 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
-import {PreferencesPage} from "@/components/PageLinks";
+import {AIAgentsPage, PreferencesPage} from "@/components/PageLinks";
 export const description =
   '随时了解 RNGNeeds 的最新变更与改进。'
 export const translationStatus = 'auto'
@@ -91,6 +91,7 @@ RNGNeeds 现在新增了一个使用 UI Toolkit 构建的 Inspector。它的外�
 - 最低 Unity 版本为 **2022.3**。旧的 Unity 2020/2021 代码路径已被移除。
 - **依赖项：** 需要 Collections 2.x，并且现在显式声明了 Unity.Mathematics（此前仅通过 Collections 间接引入）。Core 为 0.2.0。
 - **运行时：** 移除了未使用的私有字段 `ProbabilityItem.cachedProvider`。API 没有变化，影响提供者（Influence Provider）照常工作。
+- **Agent 技能包：** RNGNeeds Agent 技能包已更新至 v1.2，AI 编程助手可以了解新功能、UI Toolkit 预览以及新的设置存储方式。参见 <a href={AIAgentsPage.Link}>RNGNeeds Agent 技能包</a>。
 
 ---
 

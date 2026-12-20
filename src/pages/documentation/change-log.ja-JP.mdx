@@ -1,5 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
-import {PreferencesPage} from "@/components/PageLinks";
+import {AIAgentsPage, PreferencesPage} from "@/components/PageLinks";
 export const translationStatus = 'auto'
 export const description =
   'RNGNeeds の最新の変更点と改善内容をご確認ください。'
@@ -91,6 +91,7 @@ RNGNeeds に、UI Toolkit で作られた 2 つ目の Inspector が加わりま�
 - 最低動作バージョンは **Unity 2022.3** です。Unity 2020/2021 向けの古いコードは削除されました。
 - **依存関係：** Collections 2.x が必要です。Unity.Mathematics を明示的に宣言しました（これまでは Collections 経由でのみ取り込まれていました）。Core は 0.2.0 です。
 - **ランタイム：** 使用されていなかったプライベートフィールド `ProbabilityItem.cachedProvider` を削除しました。API の変更はなく、Influence Provider は従来どおり動作します。
+- **エージェントスキル：** RNGNeeds エージェントスキルを v1.2 に対応させました。AI コーディングエージェントが新機能、UI Toolkit プレビュー、新しい設定の保存方法を把握できます。詳しくは <a href={AIAgentsPage.Link}>RNGNeeds エージェントスキル</a> をご覧ください。
 
 ---
 

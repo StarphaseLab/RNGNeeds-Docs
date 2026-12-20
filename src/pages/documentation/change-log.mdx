@@ -1,5 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
-import {PreferencesPage} from "@/components/PageLinks";
+import {AIAgentsPage, PreferencesPage} from "@/components/PageLinks";
 export const description =
   'RNGNeeds Unity plugin changelog — version history, new features, bug fixes, and updates for every release.'
 
@@ -90,6 +90,7 @@ The files are only written when something actually changes, so version control s
 - Minimum Unity version is **2022.3**. Old Unity 2020/2021 code paths were removed.
 - **Dependencies:** Collections 2.x is required, and Unity.Mathematics is now declared (it was only pulled in through Collections). Core is 0.2.0.
 - **Runtime:** the unused private field `ProbabilityItem.cachedProvider` was removed. There's no API change, and influence providers work as before.
+- **Agent Skill:** the RNGNeeds agent skill is updated for v1.2, so AI coding agents know the new features, the UI Toolkit preview and the new settings storage. See <a href={AIAgentsPage.Link}>Agent Skill for RNGNeeds</a>.
 
 ---
 
