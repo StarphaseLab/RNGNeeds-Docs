@@ -1,7 +1,7 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {Col, Note, Row} from "@/components/mdx";
 import {ImageX} from "@/components/ImageX";
-import {CustomizingListsPage} from "@/components/PageLinks";
+import {CustomizingListsPage, SupportPage} from "@/components/PageLinks";
 import preferencesWindow from '@/images/screenshots/preferences-window.png';
 
 export const translationStatus = 'auto'
@@ -27,9 +27,10 @@ export const description =
 
 ### 了解 RNGNeeds 偏好设置
 
-RNGNeeds 包含三种类型的偏好设置。
+RNGNeeds 包含四种类型的偏好设置。
 
-- **Global Preferences**（全局偏好）- 这些选项在所有抽屉之间共享，定义其高级行为，例如选项级别、滚动方向、渐变着色或日志记录器设置。
+- **Global Preferences**（全局偏好）- 这些选项在所有抽屉之间共享，定义其高级行为，例如选项级别、滚动方向、渐变着色或日志记录器设置。它们保存在项目中，因此整个团队共享。
+- **个人偏好** - **Hide Drawer Tooltips** 和 **UI Toolkit Inspector (Preview)** 仅对您自己生效。它们保存在您本地的 `UserSettings` 文件夹中，而不是项目中。
 - **Default Drawer Settings**（默认抽屉设置）- 这些偏好是针对特定抽屉的，并在每个新抽屉首次初始化（查看）时应用。如果您发现自己每次都要为新抽屉更改相同的设置，这个功能非常实用。只需在 Preferences 窗口的 **Drawer Options &raquo; Default Drawer Settings** 下更改默认值即可。
 - **Color Palettes**（颜色调色板）- 所有抽屉共享的颜色主题列表。调色板不会直接应用于抽屉，抽屉仅保留对调色板名称的引用。这样您可以自定义现有调色板，抽屉将自动反映更改。
 
@@ -38,6 +39,8 @@ RNGNeeds 包含三种类型的偏好设置。
 ## Preferences 窗口
 
 RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。要打开偏好设置窗口，请前往 **Editor Menu Bar &raquo; Edit &raquo; Preferences &raquo; RNGNeeds**。
+
+页面顶部显示插件版本、用于重置全局偏好和默认抽屉设置的 **Reset Preferences** 按钮，以及本文档的链接。
 
 <Row>
   <Col>
@@ -49,7 +52,11 @@ RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。�
 
       **Drawer Display Options Buttons** - 选择是在抽屉标题中显示单独的显示选项按钮，还是将它们归入紧凑的下拉菜单。下拉菜单有助于在较窄的 Inspector 中节省空间。
 
-      **Inspector Refresh Mode** - 为实现响应迅速的可视化编辑抽屉，Inspector 需要频繁重绘。如果您遇到编辑器卡顿，请尝试"Optimized"选项，该选项仅在鼠标拖动期间重绘。但其他操作（如更改设置）可能会感觉响应较慢。
+      **Inspector Refresh Mode** - 为实现响应迅速的可视化编辑抽屉，Inspector 需要频繁重绘。如果您遇到编辑器卡顿，请尝试"Optimized"选项，该选项仅在鼠标拖动期间重绘。但其他操作（如更改设置）可能会感觉响应较慢。UI Toolkit Inspector（预览）只重绘发生变化的部分，因此不使用此设置。
+
+      **Hide Drawer Tooltips** - 隐藏抽屉按钮的提示信息，适合已熟悉抽屉、觉得提示信息碍事的用户。此偏好仅对您自己生效：它保存在 `UserSettings` 中，而不是项目中。
+
+      **UI Toolkit Inspector (Preview)** - 使用新的 UI Toolkit Inspector 显示 ProbabilityList 和 PLCollection。默认关闭，且仅对您自己生效。请参阅下方的 [UI Toolkit Inspector (Preview)](#ui-toolkit-inspector-preview)。
 
       **Invert Scroll Direction** - 用于补偿系统设置。例如，在 MacOS 上，使用滚动调整概率时，"自然"滚动方向可能感觉相反。
 
@@ -67,15 +74,27 @@ RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。�
 
       **Units Adjustment Shortcuts** - 展开此设置组以自定义用于调整可耗尽物品单位的键盘快捷键。
 
+      ### 日志设置
+
       **Editor Log Level** - 选择要在编辑器控制台中显示的消息类型。
 
       **Allow Log Colors** - 启用或禁用编辑器控制台中的彩色消息。
 
-      **Open RNGNeeds Welcome Window** - 此按钮将显示安装后弹出的欢迎窗口。
+      **Open RNGNeeds Welcome Window** - 此按钮将显示安装后弹出的欢迎窗口。您也可以通过 **Window &raquo; RNGNeeds &raquo; Welcome Window** 打开它。
 
       ### 默认抽屉设置
 
       **Default Drawer Settings** - 新抽屉将使用这些设置进行初始化。展开此项将显示新抽屉的默认设置。
+
+      ### Stored Drawer Settings（已保存的抽屉设置）
+
+      此部分显示有多少抽屉具有自定义外观，以及有多少抽屉保存了您的 UI 状态（请参阅[持久化抽屉设置](#持久化抽屉设置)）。每个按钮都会先请求确认，并将备份保存到 `UserSettings/Packages/com.starphaselab.rngneeds/Backups`。
+
+      **Remove Unused...** - 在项目的场景、预制体和资源（Assets 文件夹以及本地或嵌入式包）中查找每个已保存的抽屉，并删除不再使用的抽屉设置。二进制序列化的文件无法扫描：如果存在此类文件，确认对话框会提示您，因为仅被这些文件使用的列表的设置也会被删除。
+
+      **Reset All Drawers...** - 所有具有自定义外观的抽屉将重新使用默认设置（或其示例预设）。已打开的分区和其他 UI 状态保持不变。
+
+      **Clear My UI State...** - 关闭所有已打开的抽屉分区，重新显示已隐藏的列表条目，并清除可耗尽列表工具的数值。这只影响您自己。
 
       ### 调色板选项
 
@@ -88,6 +107,7 @@ RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。�
       **Color Palettes** - 展开此列表以修改调色板。您可以更改现有调色板或添加新调色板。
   </Col>
   <Col sticky>
+      {/* TODO(v1.2 screenshot): replace with the rebuilt v1.2 Preferences page (Edit > Preferences > RNGNeeds), dark theme, 830 px wide like this image. */}
       <ImageX className="w-full h-auto" src={preferencesWindow} alt="RNGNeeds Inspectors" width={830} />
   </Col>
 </Row>
@@ -96,19 +116,47 @@ RNGNeeds 偏好设置位于 Unity 项目中其他 Editor 偏好设置旁边。�
 
 ---
 
-## 持久化抽屉设置
+## UI Toolkit Inspector (Preview)
 
-RNGNeeds 静默地单独追踪每个抽屉的偏好设置，让您在处理大量设计对象时保持井然有序。通过这种方式，您可以在设计 Probability Lists 时轻松更改抽屉的外观，之后再回来时设置保持不变。所有选项应随您的提交和版本控制一起保留。
+RNGNeeds v1.2 新增了一个使用 UI Toolkit 构建的 Inspector。它的外观和操作与经典 Inspector 相同，处理长列表时更加流畅。这是一项需手动开启的预览功能：默认仍使用经典的 IMGUI Inspector。
+
+**开启方法** - 在 **Edit &raquo; Preferences &raquo; RNGNeeds** 中开启 **UI Toolkit Inspector (Preview)**。已打开的 Inspector 会立即切换。已锁定的 Inspector 和 Properties 窗口会在重新打开后切换。此偏好仅对您自己生效：您的团队成员继续使用各自选择的 Inspector。
+
+**确认当前使用的 Inspector** - 将鼠标悬停在抽屉标题栏的 Cog 按钮上：在 UI Toolkit Inspector 中，提示信息显示为"UI Toolkit inspector (preview)"。
+
+**切换回来** - 开启预览后，Cog 面板底部有一个 **Switch to IMGUI** 按钮。它会关闭预览，效果与取消勾选该偏好相同。此按钮只能单向切换：要再次使用 UI Toolkit Inspector，请在 **Edit &raquo; Preferences &raquo; RNGNeeds** 中重新开启。
 
 <Note>
-    偏好设置窗口提供将所有偏好重置为默认值的选项，这也会重置默认抽屉设置。<br/>
-    偏好设置存储在项目文件夹的 **\/ProjectSettings\/RNGNeedsSettings.asset** 下。<br/>
-    此文件的更改将频繁出现在您的版本控制中。这是设计如此，以确保您的所有设置在工作时得到保留。<br/>
-    如果您不想提交 RNGNeeds 的偏好设置，请将以下内容添加到您的 `.gitignore` 文件中：
+    **Odin Inspector** - 安装了 Odin Inspector 时无法使用预览。该偏好会显示为灰色，列表使用经典的 IMGUI Inspector。
+
+    **已知限制** - 包含大量列表的对象，显示所需时间比 IMGUI Inspector 更长。
+</Note>
+
+这是预览版本，您的反馈将帮助我们改进它。如果您发现它的外观或行为与经典 Inspector 有所不同，请通过电子邮件或 Discord 告诉我们。两种方式都可以在我们的 <a href={SupportPage.Link}>{SupportPage.Title}</a> 页面找到。
+
+---
+
+## 持久化抽屉设置
+
+RNGNeeds 静默地单独追踪每个抽屉的偏好设置，让您在处理大量设计对象时保持井然有序。通过这种方式，您可以在设计 Probability Lists 时轻松更改抽屉的外观，之后再回来时设置保持不变。
+
+从 v1.2 开始，每个抽屉的设置分为两部分，以小型文本文件的形式保存：
+
+- **共享外观** - 团队成员看到的内容：调色板、颜色、条纹高度、显示哪些数值、Hide Stripe 等选项。它保存在 **ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json** 中，应提交到版本控制。
+- **个人 UI 状态** - 打开的是哪个分区、已隐藏的列表条目，以及可耗尽列表工具的数值。它保存在 **UserSettings/Packages/com.starphaselab.rngneeds/** 中，不提交到版本控制。您的个人偏好和备份也位于此文件夹中。
+
+只保存与默认值不同的内容，因此从未更改过的抽屉不会增加任何内容。文件只在确实发生变化时才会写入，因此版本控制中出现的变更比以前少得多。当您从 Git 拉取抽屉设置时，RNGNeeds 会将其合并：您在本次会话中更改过的抽屉保留您的值，其他抽屉采用拉取的值。
+
+<Note>
+    **应提交哪些文件** - 像往常一样提交 **ProjectSettings** 文件夹。其中包含 `DrawerSettings.json` 和 **ProjectSettings/RNGNeedsSettings.asset**，后者仍保存全局偏好、默认抽屉设置和颜色调色板。您无需为 RNGNeeds 忽略任何内容：标准的 Unity `.gitignore` 已经排除了 `UserSettings` 文件夹。如果您的没有，请添加：
     ```
-    # Ignore RNGNeedsSettings Asset
-    /[Pp]roject[Ss]ettings/RNGNeedsSettings.*
+    /[Uu]ser[Ss]ettings/
     ```
+    如果您之前在 `.gitignore` 中添加了 `/[Pp]roject[Ss]ettings/RNGNeedsSettings.*` 这一行，可以将其删除。该资源不再保存每个抽屉的设置，因此很少会发生变化。
+</Note>
+
+<Note>
+    **从 v1.1 升级** - 抽屉设置以前保存在 `ProjectSettings/RNGNeedsSettings.asset` 中。首次使用 v1.2 打开项目时，RNGNeeds 会自动将其迁移到新文件。迁移之前，它会将旧资源的副本保存到 `UserSettings/Packages/com.starphaselab.rngneeds/RNGNeedsSettings-v1.1-backup.asset`。然后检查每个抽屉是否与之前完全一致。如果检查失败，旧设置会被保留，该会话中的抽屉更改不会被保存，并会记录一条错误：请向我们报告。从同一提交迁移的团队成员会得到相同的文件，因此只需提交一次迁移结果即可。
 </Note>
 
 ---
