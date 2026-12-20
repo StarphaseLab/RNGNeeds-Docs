@@ -17,7 +17,7 @@
 - [Introduction](https://docs.rngneeds.com/user-guide/introduction): What RNGNeeds is and why it exists
 - [Getting Started](https://docs.rngneeds.com/user-guide/getting-started): Installation from Asset Store and creating your first probability list
 - [User Interface](https://docs.rngneeds.com/user-guide/user-interface): The Stripe widget, probability input, locking, disabling items, and drawer customization
-- [Preferences](https://docs.rngneeds.com/user-guide/preferences): RNGNeeds settings in Unity Preferences
+- [Preferences](https://docs.rngneeds.com/user-guide/preferences): RNGNeeds settings in Unity Preferences, the opt-in UI Toolkit inspector preview, and where drawer settings are stored (what to commit, what stays personal)
 - [FAQ](https://docs.rngneeds.com/user-guide/faq): Frequently asked questions
 - [Support](https://docs.rngneeds.com/user-guide/support): Discord community and support channels
 
@@ -39,7 +39,7 @@
 
 ## Samples
 
-- [Samples Overview](https://docs.rngneeds.com/samples/samples-overview): How to import and use the included sample scenes
+- [Samples Overview](https://docs.rngneeds.com/samples/samples-overview): How to import and use the included sample scenes; URP by default, with a menu command to switch them to the Built-in Render Pipeline
 - [Dice Playground](https://docs.rngneeds.com/samples/dice-playground): Interactive dice rolling with biased probabilities
 - [Random Audio](https://docs.rngneeds.com/samples/random-audio): Probability-driven audio clip selection
 - [Monster Spawner](https://docs.rngneeds.com/samples/monster-spawner): Spawning different monster types with weighted probabilities
