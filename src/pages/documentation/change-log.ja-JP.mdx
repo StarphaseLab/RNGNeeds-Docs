@@ -1,4 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
+import {PreferencesPage} from "@/components/PageLinks";
 export const translationStatus = 'auto'
 export const description =
   'RNGNeeds の最新の変更点と改善内容をご確認ください。'
@@ -10,6 +11,122 @@ export const description =
 RNGNeeds 変更履歴ページへようこそ。ここでは、プラグインに加えられたアップデートと改善の詳細な履歴をご確認いただけます。
 現在のドキュメントは Asset Store で利用可能な最新バージョンに対応しています。
 新しいバージョンが Asset Store で承認され次第、ドキュメントを迅速に更新します。 {{ className: 'lead' }}
+
+---
+
+## v1.2.0　2026年12月20日リリース
+
+*RNGNeeds v1.2 には **Unity 2022.3 以降**が必要です。Unity 2020 または 2021 のプロジェクトは v1.1 のままご利用いただけます。いつもどおり、アップデートの前にプロジェクトのバックアップを作成してください。*
+
+### 新機能：UI Toolkit Inspector（プレビュー）
+
+RNGNeeds に、UI Toolkit で作られた 2 つ目の Inspector が加わりました。見た目と操作は従来の Inspector と同じで、長いリストをよりスムーズに扱えます。これは**オプトインのプレビュー**です。デフォルトは引き続き従来の IMGUI Inspector です。
+
+- **有効にする：** Edit &raquo; Preferences &raquo; RNGNeeds &raquo; **UI Toolkit Inspector (Preview)**。開いている Inspector はすぐに切り替わります。
+- **いつでも戻せます：** プレビューが有効なとき、Cog パネルに **Switch to IMGUI** ボタンがあります。Cog にカーソルを合わせると、どちらの Inspector を使っているかが表示されます。
+- **長いリスト：** 500 アイテムのリストでストライプをドラッグしても快適に反応します（1 ステップあたり約 5 ms。IMGUI では約 100 ms）。
+- **Odin Inspector：** Odin がインストールされている場合、プレビューは利用できません。Odin ユーザーは従来の Inspector をそのまま使います。
+- **既知の制限：** リストを多く含むオブジェクトは、IMGUI より表示に時間がかかります。
+- これはプレビューです。従来の Inspector と違うと感じた点があれば、ぜひお知らせください。
+
+### 新機能
+
+- **Hide Stripe：** ヘッダーの新しいボタンで、行だけが必要なリストのストライプを非表示にできます。
+- **Hide Drawer Tooltips：** ユーザーごとの新しい設定です。ドロワーに慣れていて、ツールチップが邪魔になるときに使えます。
+- **新しい Preferences ページと Welcome ウィンドウ**（UI Toolkit で再構築）：
+    - 新しい **Stored Drawer Settings** セクション（Remove Unused、Reset All Drawers、Clear My UI State）
+    - ヘッダーにプラグインのバージョンを表示
+    - Welcome ウィンドウは **Window &raquo; RNGNeeds &raquo; Welcome Window** からいつでも開けるようになりました
+
+### ドロワー設定の保存（チームにやさしい形式）
+
+ドロワー設定は `ProjectSettings/RNGNeedsSettings.asset` には保存されなくなりました。デフォルトとの差分だけを記録する小さなテキストファイルに保存されます。
+
+- **共有の外観**（チーム全員に見えるもの）：`ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json`
+- **個人の UI 状態**（フォールドアウトなど）：`UserSettings/Packages/com.starphaselab.rngneeds/`（コミットしません）
+
+ファイルは実際に何かが変わったときだけ書き込まれるため、バージョン管理に現れる変更が大幅に減ります。Git から取得した設定はマージされます。**v1.1 の設定は自動的に移行されます。** プロジェクトを初めて開いたときに、何も失われていないことを確認したうえで、ローカルのバックアップを作成して移行します。何をコミットすべきかは <a href={PreferencesPage.Link + "#persistent-drawer-settings"}>Persistent Drawer Settings</a> をご覧ください。
+
+### サンプル
+
+- **サンプルのデフォルトのパイプラインが URP になりました。** ビルトインパイプラインをお使いの場合は、**Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights** を実行してください。
+- サンプルは **Input System** と従来の Input Manager の両方に対応しています。
+- 各サンプルフォルダーに専用のアセンブリがあり、エディタースクリプトはエディターアセンブリに入っています。
+- **Monster Spawner** は各ロケーションの実際の確率を表示します。
+- **Dice Roller** に専用の公平な D6 が付きました。
+- **Dice Playground** はダイスの変更方法を案内し、Maintain Pick Count を説明します。パネルは小さくなり、ドキュメントへのリンクが付きました。
+- **Attack Manager** はリストから選択して結果を表示し、確率への影響（Probability Influence）を説明し、設計した確率と結果の確率を比較します。
+- カードデッキのエディターをシンプルにし、学習用のコメントを全体に追加し、レビューで見つかったバグを修正しました。
+- サンプルのドロワープリセットはサンプルごとに 1 つのエディター専用ファイルになり、プレイヤービルドに含まれなくなりました。
+
+### Inspector の改善
+
+- **Undo：**
+    - Units の変更と影響の Spread のドラッグが、それぞれ名前付きの Undo ステップになりました
+    - リストを表示するだけでは何も書き込まれません。ID のないリストは、最初の編集時に ID が付与されます
+- **Influence Spread スライダー：** RNGNeeds 自身が描画するようになり、Unity 6.6 以降や Unity 7 を含むすべての Unity バージョンで同じ見た目と動作になりました。
+- **リスト名：** ドロワーは渡されたラベルを使用するため、Odin の `[LabelText]` が機能します。
+- **複数オブジェクトの選択：** リストのアイテム数が異なる場合、ストライプは読み取り専用になります。
+
+### バグ修正
+
+- **インライン編集：** 削除、Undo、並べ替えの後に確率や重みを入力すると別のアイテムに書き込まれたり、その間にロックされたアイテムが変更されたりすることがありました。
+- **ユーザーコード内のエラー**（`ItemColor`、`ItemInfo`、`ToString()`、`InfluenceInfo`）で Inspector が壊れなくなりました。代わりの表示が出て、エラーは一度だけログに記録されます。
+- `ToString()` が null を返すクラスは、例外を投げる代わりに型名を表示するようになりました。
+- Odin の Copy/Paste でリストを貼り付けると `ArgumentOutOfRangeException` が発生していました。
+- 複製した配列要素が、元の要素とドロワー設定を共有してしまうことがありました。
+- インラインフィールドが古い値で編集を開始することがありました。
+- Reset Settings と Get New Drawer ID が消耗アクション（Depletable Action）を更新していませんでした。
+- Color、Curve、Gradient のリストが、表示しただけで隠し設定を書き込んでいました。
+- ヘッダーメニューの矢印とセクションのコントロールが、前フレームのレイアウトに反応することがありました。
+- **Unity 6.6 以降：** `GetInstanceID` が削除されたため、ドロワーがコンパイルできませんでした。
+- **ドメインリロードなしの Enter Play Mode Options：** RNGNeeds はプレイモードに入るたびに状態をリセットするようになりました。選択メソッドを再登録すると、警告を出さずに置き換えます。
+- 設定がアンロードされた後に再び見つからないことがあり、ドロワーのイベント購読がリークしていました。
+- Welcome ウィンドウはバッチモードでは開かず、エディターの読み込み完了後にのみ開くようになりました。
+- Preferences ページは Unity 内部へのリフレクションを使用しなくなりました。
+- Inspector のテクスチャはスプライトではなく Editor GUI としてインポートされるようになりました。
+
+### その他の変更
+
+- 最低動作バージョンは **Unity 2022.3** です。Unity 2020/2021 向けの古いコードは削除されました。
+- **依存関係：** Collections 2.x が必要です。Unity.Mathematics を明示的に宣言しました（これまでは Collections 経由でのみ取り込まれていました）。Core は 0.2.0 です。
+- **ランタイム：** 使用されていなかったプライベートフィールド `ProbabilityItem.cachedProvider` を削除しました。API の変更はなく、Influence Provider は従来どおり動作します。
+
+---
+
+## v1.1.0　2026年4月22日リリース
+
+*RNGNeeds v1.1 はメジャーアップデートです。いつもどおり、アップデートの前にプロジェクトのバックアップを作成してください。*
+
+### 新しい主要機能 - カードデッキ拡張
+
+RNGNeeds v1.1 では、`ProbabilityList` をカードデッキ、山札、手札、捨て札のように自然に扱える拡張メソッドが多数追加されました。
+
+主な内容：
+
+- 上、下、指定したインデックス、ランダムな位置から **Draw**（引く）
+- 取り除かずに **Peek**（のぞき見る）
+- 上、下、指定したインデックス、ランダムな位置へ **Place**（置く）
+- デッキ間でカードを **Move**（移動）・**Deal**（配る）
+- カードの **Swap**（入れ替え）、デッキの **Cut**（カット）、順序の **Reverse**（反転）、**Shuffle**（シャッフル）
+
+デッキのシャッフルは、**シャッフルプランとステップ**の作成と実行を中心とした、**拡張可能なシャッフルメソッドのワークフロー**にも対応しました。
+
+### 新しいサンプル
+
+- **Intermediate Sample: Card Game Basics** - 山札 -> 手札 -> テーブル -> 捨て札という、わかりやすいカードの流れを示す新しいサンプルです。
+- **Advanced Sample: Card Battle** - RNGNeeds と新しいデッキ拡張で作った、Hearthstone のようなカードバトルのコンセプトを探る上級サンプルです。
+
+### バグ修正
+
+- 特殊な enum の設定でドロワーがエラーを出すことがある問題を修正しました。
+- `ProbabilityItem` の外部 Influence Provider のシリアライズを、標準の Unity オブジェクト参照を使うように修正しました。想定どおりの MonoBehaviour / ScriptableObject のワークフローに合わせています。
+- ピック履歴の容量を減らしたとき、既存のエントリーが安全に切り詰められるようになりました。
+
+### 注記
+
+- デッキ拡張の一部の高度な機能は、実際のプロダクションで広く使われるにつれて、今後のアップデートで変わる可能性があります。
+- デッキやゲームプレイに関する改善を、今後のリリースでさらに予定しています。
 
 ---
 

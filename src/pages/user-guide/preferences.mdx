@@ -1,7 +1,7 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {Col, Note, Row} from "@/components/mdx";
 import {ImageX} from "@/components/ImageX";
-import {CustomizingListsPage} from "@/components/PageLinks";
+import {CustomizingListsPage, SupportPage} from "@/components/PageLinks";
 import preferencesWindow from '@/images/screenshots/preferences-window.png';
 export const description =
   'Customize the RNGNeeds Unity Inspector experience. Configure drawer interaction, button display, scroll direction, and theme preferences for your workflow.'
@@ -24,9 +24,10 @@ In the "Preferences" section of the RNGNeeds plugin, you have the freedom to fin
 
 ### Understanding RNGNeeds Preferences
 
-RNGNeeds has three types of preferences.
+RNGNeeds has four types of preferences.
 
-- **Global Preferences** - these options are shared among all drawers and define their high-level behavior, such as the level of options, scroll direction, colorize gradients or logger settings.
+- **Global Preferences** - these options are shared among all drawers and define their high-level behavior, such as the level of options, scroll direction, colorize gradients or logger settings. They are stored in the project, so your whole team shares them.
+- **Personal Preferences** - **Hide Drawer Tooltips** and **UI Toolkit Inspector (Preview)** apply only to you. They are stored in your local `UserSettings` folder, not in the project.
 - **Default Drawer Settings** - these preferences are drawer-specific and applied to each new drawer when it is first initialized (viewed). This is handy if you find yourself changing the same settings for each new drawer to suite your needs. Simply change the defaults in the Preferences Window under **Drawer Options &raquo; Default Drawer Settings**
 - **Color Palettes** - a list of color themes shared by all drawers. Palettes are not applied to drawers. Drawers only keep reference to the palette name. This way you can customize existing palettes and drawers will reflect the change.
 
@@ -36,16 +37,22 @@ RNGNeeds has three types of preferences.
 
 The RNGNeeds preferences are located next to other Editor preferences in your Unity Project. To open the preferences window, go to  **Editor Menu Bar &raquo; Edit &raquo; Preferences &raquo; RNGNeeds**
 
+The header of the page shows the plugin version, a **Reset Preferences** button, which resets the global preferences and the default drawer settings, and a link to this documentation.
+
 <Row>
   <Col>
       ### Global Preferences
       **Drawer Options Level** - Choose between 'Basic' and 'Advanced' options in the drawer. Advanced will show additional features in the drawer such as Seeding options, Depletable List controls, Selection Method dropdown and more.
       
-      **Drawer Option Buttons** - Show Full, Compact or Informative buttons in drawer Header. Use Compact if you have limited inspector space. Informative mode (recommended) will display settings right within the button.
+      **Drawer Section Buttons** - Show Full, Compact or Informative buttons in drawer Header. Use Compact if you have limited inspector space. Informative mode (recommended) will display settings right within the button.
       
       **Drawer Display Options Buttons** - Choose whether to show individual display options buttons in the drawer header, or group them under a compact dropdown menu. Dropdown menu helps to save space in narrow inspectors.
       
-      **Inspector Refresh Mode** - To achieve responsive visual-authoring drawer, the inspector has to repaint frequently. If you are experiencing editor slowdowns, try 'Optimized' option, which will repaint only during mouse drag. However, other actions, such as changing settings might feel less responsive.
+      **Inspector Refresh Mode** - To achieve responsive visual-authoring drawer, the inspector has to repaint frequently. If you are experiencing editor slowdowns, try 'Optimized' option, which will repaint only during mouse drag. However, other actions, such as changing settings might feel less responsive. The UI Toolkit inspector (preview) only redraws what changed, so it doesn't use this setting.
+
+      **Hide Drawer Tooltips** - Hides the tooltips of the drawer buttons, for when you know the drawer well and the tooltips get in the way. This preference is only for you: it is stored in `UserSettings`, not in the project.
+
+      **UI Toolkit Inspector (Preview)** - Shows ProbabilityLists and PLCollections with the new UI Toolkit inspector. It's off by default and only for you. See [UI Toolkit Inspector (Preview)](#ui-toolkit-inspector-preview) below.
       
       **Invert Scroll Direction** - Use this to compensate system settings. For example on MacOS, the 'natural' scroll direction might feel inversed when using scroll to adjust probabilities.
       
@@ -63,15 +70,25 @@ The RNGNeeds preferences are located next to other Editor preferences in your Un
 
       **Units Adjustment Shortcuts** - Expand this setting group to customize the keyboard shortcuts used for adjusting units of depletable items.
 
+      ### Logger Settings
       
       **Editor Log Level** - Select the message types to be displayed in the editor console.
       
       **Allow Log Colors** - Enable or disable color-coded messages in the editor console.
       
-      **Open RNGNeeds Welcome Window** - This button will display the Welcome Window that pops up after the installation.
+      **Open RNGNeeds Welcome Window** - This button will display the Welcome Window that pops up after the installation. You can also open it from **Window &raquo; RNGNeeds &raquo; Welcome Window**.
       
       ### Default Drawer Settings
       **Default Drawer Settings** - New drawers will be initialized with these settings. Expanding this will reveal the default settings for new drawers.
+
+      ### Stored Drawer Settings
+      This section shows how many drawers have a custom appearance and how many have your UI state stored (see [Persistent Drawer Settings](#persistent-drawer-settings)). Each button asks for confirmation first and saves a backup to `UserSettings/Packages/com.starphaselab.rngneeds/Backups`.
+
+      **Remove Unused...** - Looks for every stored drawer in the scenes, prefabs and assets of your project (the Assets folder and local or embedded packages) and removes the settings of drawers that are no longer used. Binary-serialized files can't be scanned: the confirmation tells you if there are any, because settings of lists that only they use would be removed too.
+
+      **Reset All Drawers...** - All drawers with a custom appearance use the default settings again (or their sample preset). Open sections and other UI state stay.
+
+      **Clear My UI State...** - Closes all open drawer sections, shows hidden list entries again and forgets the depletable list tool values. This only affects you.
       
       ### Palette Options
       **Export Palettes** - Current list of palettes can be exported as XML.
@@ -83,7 +100,7 @@ The RNGNeeds preferences are located next to other Editor preferences in your Un
       **Color Palettes** - Expand this list to modify the palettes. You can change existing or add new ones.
   </Col>
   <Col sticky>
-      <ImageX className="w-full h-auto" src={preferencesWindow} alt="RNGNeeds Inspectors" width={830} />
+      <ImageX className="w-full h-auto" src={preferencesWindow} alt="RNGNeeds Preferences" width={726} />
   </Col>
 </Row>
 
@@ -91,19 +108,47 @@ You can learn how to adjust individual options for each drawer on our <a href={C
 
 ---
 
-## Persistent Drawer Settings
+## UI Toolkit Inspector (Preview)
 
-RNGNeeds silently tracks preferences for each drawer individually, allowing you to stay organized when dealing with large number of objects you design. With this approach, you can easily change appearance of the drawers as you design your Probability Lists and come back to them later with settings unchanged. All options should persist with your commits and version control.
+RNGNeeds v1.2 adds a second inspector built with UI Toolkit. It looks and works like the classic inspector, and handles long lists more smoothly. It's an opt-in preview: the classic IMGUI inspector stays the default.
+
+**Turning it on** - In **Edit &raquo; Preferences &raquo; RNGNeeds**, turn on **UI Toolkit Inspector (Preview)**. Open Inspectors switch right away. Locked Inspectors and Properties windows switch when you reopen them. The preference is only for you: your teammates keep the inspector they chose.
+
+**Telling which inspector you're using** - Hover over the Cog button in the drawer header: in the UI Toolkit inspector, the tooltip reads "UI Toolkit inspector (preview)".
+
+**Switching back** - With the preview on, the Cog panel has a **Switch to IMGUI** button at the bottom. It turns the preview off, the same as clearing the preference. The button only goes one way: to use the UI Toolkit inspector again, turn it back on in **Edit &raquo; Preferences &raquo; RNGNeeds**.
 
 <Note>
-    The preferences window offers options to reset all preferences to defaults, which also resets the default drawer settings.<br/>
-    The preferences are stored in your project folder under **\/ProjectSettings\/RNGNeedsSettings.asset**.<br/>
-    Changes to this file will frequently show up in your version control. This is by design and is to ensure all your settings are carried over as you work.<br/>
-    In case you don't want to commit preferences of RNGNeeds, add these lines to your `.gitignore` file:
+    **Odin Inspector** - The preview isn't available while Odin Inspector is installed. The preference is greyed out, and lists use the classic IMGUI inspector.
+
+    **Known limit** - Objects with many lists take longer to appear than in the IMGUI inspector.
+</Note>
+
+This is a preview, and your feedback shapes it. If something looks or behaves differently from the classic inspector, please let us know by email or on Discord. You'll find both on our <a href={SupportPage.Link}>{SupportPage.Title}</a> page.
+
+---
+
+## Persistent Drawer Settings
+
+RNGNeeds silently tracks preferences for each drawer individually, allowing you to stay organized when dealing with large number of objects you design. With this approach, you can easily change appearance of the drawers as you design your Probability Lists and come back to them later with settings unchanged.
+
+Since v1.2, each drawer's settings are split into two parts and stored as small text files:
+
+- **Shared appearance** - what your team sees: the palette, colors, stripe height, which values are shown, Hide Stripe and similar options. It is stored in **ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json**, which is meant to be committed to version control.
+- **Personal UI state** - which section is open, hidden list entries, and the values of the depletable list tools. It is stored in **UserSettings/Packages/com.starphaselab.rngneeds/**, which isn't committed. Your personal preferences and the backups live in this folder too.
+
+Only what differs from the defaults is stored, so a drawer you never changed adds nothing. The files are written only when something actually changes, so version control sees far fewer changes than before. When you pull drawer settings from Git, RNGNeeds merges them in: drawers you changed in this session keep your values, the others take the pulled ones.
+
+<Note>
+    **What to commit** - Commit the **ProjectSettings** folder as usual. It holds `DrawerSettings.json` and **ProjectSettings/RNGNeedsSettings.asset**, which still stores the global preferences, the default drawer settings and the color palettes. You don't need to ignore anything for RNGNeeds: the standard Unity `.gitignore` already excludes the `UserSettings` folder. If yours doesn't, add:
     ```
-    # Ignore RNGNeedsSettings Asset
-    /[Pp]roject[Ss]ettings/RNGNeedsSettings.*
+    /[Uu]ser[Ss]ettings/
     ```
+    If you added the old `/[Pp]roject[Ss]ettings/RNGNeedsSettings.*` line to your `.gitignore`, you can remove it. The asset no longer holds per-drawer settings, so it rarely changes.
+</Note>
+
+<Note>
+    **Upgrading from v1.1** - Drawer settings used to be stored in `ProjectSettings/RNGNeedsSettings.asset`. The first time you open the project with v1.2, RNGNeeds moves them to the new files automatically. Before that, it saves a copy of the old asset to `UserSettings/Packages/com.starphaselab.rngneeds/RNGNeedsSettings-v1.1-backup.asset`. It then checks that every drawer comes out exactly as before. If the check fails, the old settings are kept, drawer changes aren't saved in that session, and an error is logged: please report it to us. Teammates who migrate the same commit get identical files, so it's fine to commit the result once.
 </Note>
 
 ---
