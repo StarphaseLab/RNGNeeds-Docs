@@ -22,7 +22,7 @@ export const translationStatus = 'auto'
 
 # RNGNeeds エージェントスキル
 
-Codex、Claude Code、Cursor などの AI コーディングエージェントは Unity の基本を理解していますが、RNGNeeds については知りません。追加のコンテキストなしに重み付きドロップについて質問すると、プラグインを無視した `Random.Range` による自前の実装が返ってくることがほとんどです。RNGNeeds エージェントスキルはこの問題を解決します。一度インストールするだけで、エージェントがプラグインの機能、用語、設計パターンを理解し、それらを実際に活用した回答を返せるようになります。 {{ className: 'lead' }}
+AI コーディングエージェントは Unity の基本を理解していますが、RNGNeeds については知りません。追加のコンテキストなしに重み付きドロップについて質問すると、プラグインを無視した `Random.Range` による自前の実装が返ってくることがほとんどです。RNGNeeds エージェントスキルはこの問題を解決します。一度インストールするだけで、エージェントがプラグインの機能、用語、設計パターンを理解し、それらを実際に活用した回答を返せるようになります。 {{ className: 'lead' }}
 
 <Note>
   このスキルは **RNGNeeds v1.2**（Unity 2022.3 以降）に対応しています。ランタイム API は v1.1 から変わっていないため、コードに関するアドバイスは v1.1 のプロジェクトにも当てはまります。Inspector と設定に関する内容は v1.2 のみです。
@@ -63,7 +63,7 @@ OpenClaw をお使いなら、最も手軽な方法です。
 
 ### skills.sh（その他のエージェント向け）
 
-お使いのコーディングエージェントが skills.sh エコシステム（Codex、Claude Code、Cursor など）に対応している場合、次のコマンドでインストールできます：
+お使いのコーディングエージェントが skills.sh に対応している場合、次のコマンドでインストールできます：
 
 ```bash
 npx skills add StarphaseLab/rngneeds-unity-skill --skill rngneeds-unity
