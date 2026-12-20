@@ -1,4 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
+import {PreferencesPage} from "@/components/PageLinks";
 export const description =
   '随时了解 RNGNeeds 的最新变更与改进。'
 export const translationStatus = 'auto'
@@ -10,6 +11,122 @@ export const translationStatus = 'auto'
 欢迎来到 RNGNeeds 更新日志页面。在这里，您可以找到插件所有更新与改进的详细历史记录。
 我们的文档目前与 Asset Store 上可用的最新版本保持同步。
 一旦新版本通过 Asset Store 审核，我们将及时更新文档以反映相关变更。{{ className: 'lead' }}
+
+---
+
+## v1.2.0 Released __ ___ 2026
+
+*RNGNeeds v1.2 需要 **Unity 2022.3 或更高版本**。使用 Unity 2020 或 2021 的项目可以继续使用 v1.1。与往常一样，更新前请先备份您的项目。*
+
+### 新功能：UI Toolkit Inspector（预览）
+
+RNGNeeds 现在新增了一个使用 UI Toolkit 构建的 Inspector。它的外观和操作与经典 Inspector 相同，处理长列表时更加流畅。这是一项**需手动开启的预览功能**：默认仍使用经典的 IMGUI Inspector。
+
+- **开启方法：** Edit &raquo; Preferences &raquo; RNGNeeds &raquo; **UI Toolkit Inspector (Preview)**。已打开的 Inspector 会立即切换。
+- **随时切换回来：** 开启预览后，Cog 面板中会有一个 **Switch to IMGUI** 按钮。将鼠标悬停在 Cog 上即可看到当前使用的是哪个 Inspector。
+- **长列表：** 拖动 500 个项目的列表条纹时依然流畅（每步约 5 ms，而 IMGUI 约为 100 ms）。
+- **Odin Inspector：** 安装了 Odin 时无法使用预览。Odin 用户继续使用经典 Inspector。
+- **已知限制：** 包含大量列表的对象，显示所需时间比 IMGUI 更长。
+- 这是预览版本。如果您觉得它与经典 Inspector 有任何不同，请告诉我们。
+
+### 新功能
+
+- **Hide Stripe：** 标题栏新增按钮，可为只需要查看行的列表隐藏条纹。
+- **Hide Drawer Tooltips：** 新的按用户设置的偏好选项，适合已熟悉抽屉、觉得提示信息碍事的用户。
+- **全新的 Preferences 页面和 Welcome 窗口**（使用 UI Toolkit 重建）：
+    - 新增 **Stored Drawer Settings** 部分，包含 Remove Unused、Reset All Drawers 和 Clear My UI State
+    - 标题栏显示插件版本
+    - 现在可以随时通过 **Window &raquo; RNGNeeds &raquo; Welcome Window** 打开 Welcome 窗口
+
+### 抽屉设置存储（便于团队协作）
+
+抽屉设置不再保存在 `ProjectSettings/RNGNeedsSettings.asset` 中，而是保存在只记录与默认值差异的小型文本文件中：
+
+- **共享外观**（团队成员看到的内容）：`ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json`
+- **个人 UI 状态**（折叠状态等）：`UserSettings/Packages/com.starphaselab.rngneeds/`，不提交到版本控制
+
+文件只在确实发生变化时才会写入，因此版本控制中出现的变更大幅减少，从 Git 拉取的设置也会被合并。**您的 v1.1 设置会自动迁移**：首次打开项目时，会在确认没有丢失任何内容后进行迁移，并创建本地备份。关于应提交哪些文件，请参阅 <a href={PreferencesPage.Link + "#persistent-drawer-settings"}>Persistent Drawer Settings</a>。
+
+### 示例
+
+- **示例的默认渲染管线改为 URP。** 如果您使用内置渲染管线，请运行 **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**。
+- 示例同时支持 **Input System** 和旧版 Input Manager。
+- 每个示例文件夹都有自己的程序集，编辑器脚本位于编辑器程序集中。
+- **Monster Spawner** 显示每个位置的实际概率。
+- **Dice Roller** 拥有自己的公平 D6。
+- **Dice Playground** 引导您更换骰子，讲解 Maintain Pick Count，面板更小并附有文档链接。
+- **Attack Manager** 从其列表中选取并显示结果，讲解概率影响（Probability Influence），并比较设计概率与实际结果概率。
+- 简化了卡牌堆编辑器，全程添加了学习注释，并修复了审查中发现的问题。
+- 示例的抽屉预设现在每个示例一个仅限编辑器的文件，因此不会再被打包进播放器构建。
+
+### Inspector 改进
+
+- **撤销（Undo）：**
+    - 单位（Units）的更改和影响范围（Spread）的拖动现在各自是带名称的撤销步骤
+    - 查看列表不会向其写入任何内容；没有 ID 的列表会在您第一次编辑时获得 ID
+- **影响范围滑块：** 现在由 RNGNeeds 自行绘制，因此在所有 Unity 版本（包括 Unity 6.6+ 和 Unity 7）中外观和行为一致。
+- **列表名称：** 抽屉使用传入的标签，因此 Odin 的 `[LabelText]` 可以正常工作。
+- **选中多个对象时：** 如果它们的列表项目数不同，条纹将变为只读。
+
+### 错误修复
+
+- **内联编辑：** 在删除、撤销或重新排序之后输入概率或权重，可能会写入到其他项目，或修改在此期间已被锁定的项目。
+- **您自己代码中的错误**（`ItemColor`、`ItemInfo`、`ToString()`、`InfluenceInfo`）不再导致 Inspector 出错。会显示替代内容，并且错误只记录一次。
+- `ToString()` 返回 null 的类现在会显示其类型名称，而不是抛出异常。
+- 使用 Odin 的 Copy/Paste 粘贴列表时会抛出 `ArgumentOutOfRangeException`。
+- 复制的数组元素可能与原元素共享抽屉设置。
+- 内联字段可能以旧值开始编辑。
+- Reset Settings 和 Get New Drawer ID 未更新可消耗操作（Depletable Action）。
+- Color、Curve 和 Gradient 列表仅被查看就会写入一个隐藏设置。
+- 标题栏菜单箭头和分区控件可能会响应上一帧的布局。
+- **Unity 6.6+：** 由于 `GetInstanceID` 已被移除，抽屉无法编译。
+- **不重新加载域的 Enter Play Mode Options：** RNGNeeds 现在每次进入播放模式时都会重置其状态。再次注册选择方法会将其替换，而不再发出警告。
+- 设置在被卸载后有时无法再次找到，并且抽屉事件订阅存在泄漏。
+- Welcome 窗口不再在批处理模式下打开，并且只会在编辑器加载完成后打开。
+- Preferences 页面不再使用对 Unity 内部的反射。
+- Inspector 纹理现在以 Editor GUI 而非 Sprite 的形式导入。
+
+### 其他变更
+
+- 最低 Unity 版本为 **2022.3**。旧的 Unity 2020/2021 代码路径已被移除。
+- **依赖项：** 需要 Collections 2.x，并且现在显式声明了 Unity.Mathematics（此前仅通过 Collections 间接引入）。Core 为 0.2.0。
+- **运行时：** 移除了未使用的私有字段 `ProbabilityItem.cachedProvider`。API 没有变化，影响提供者（Influence Provider）照常工作。
+
+---
+
+## v1.1.0 Released 22 April 2026
+
+*RNGNeeds v1.1 是一次重大更新。与往常一样，更新前请先备份您的项目。*
+
+### 重大新功能 - 卡牌堆扩展
+
+RNGNeeds v1.1 新增了一大批扩展方法，让您可以更自然地将 `ProbabilityList` 用作卡牌堆、牌堆、手牌或弃牌堆。
+
+主要内容包括：
+
+- 从顶部、底部、指定索引或随机位置 **Draw**（抽牌）
+- 不移除项目的 **Peek**（查看）
+- 将卡牌 **Place**（放置）到顶部、底部、指定索引或随机位置
+- 在牌堆之间 **Move**（移动）和 **Deal**（发牌）
+- **Swap**（交换）卡牌、**Cut**（切牌）、**Reverse**（反转顺序）和 **Shuffle**（洗牌）
+
+牌堆洗牌现在还支持围绕创建和执行**洗牌计划与步骤**构建的**可扩展洗牌方法工作流**。
+
+### 新示例
+
+- **Intermediate Sample: Card Game Basics** - 一个新示例，演示简单直接的卡牌流程：抽牌堆 -> 手牌 -> 桌面 -> 弃牌堆。
+- **Advanced Sample: Card Battle** - 一个更高级的示例，探索使用 RNGNeeds 和新的牌堆扩展构建的类似 Hearthstone 的卡牌对战概念。
+
+### 错误修复
+
+- 修复了抽屉在某些特殊枚举设置下可能报错的问题。
+- 修复了 `ProbabilityItem` 中外部影响提供者的序列化，现在使用标准的 Unity 对象引用，符合预期的 MonoBehaviour / ScriptableObject 工作流。
+- 减小选取历史容量时，现在会安全地裁剪已有条目。
+
+### 说明
+
+- 随着更广泛的生产使用，部分高级牌堆扩展功能可能会在未来的更新中有所调整。
+- 未来版本还计划推出更多面向牌堆和玩法的改进。
 
 ---
 

@@ -1,4 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
+import {PreferencesPage} from "@/components/PageLinks";
 export const description =
   'RNGNeeds Unity plugin changelog — version history, new features, bug fixes, and updates for every release.'
 
@@ -9,6 +10,86 @@ export const description =
 Welcome to the RNGNeeds Changelog page. Here, you'll find a detailed history of updates and improvements made to the plugin.
 Our documentation currently matches the latest version available on the Asset Store. 
 Once a new version is approved by the Asset Store, we'll promptly update the documentation to reflect those changes. {{ className: 'lead' }}
+
+---
+
+## v1.2.0 Released __ ___ 2026
+
+*RNGNeeds v1.2 requires **Unity 2022.3 or newer**. Projects on Unity 2020 or 2021 can stay on v1.1. As always, make a backup of your project before updating.*
+
+### New: UI Toolkit Inspector (Preview)
+
+RNGNeeds now has a second inspector built with UI Toolkit. It looks and works like the classic inspector, with smoother handling of long lists. It's an **opt-in preview**: the classic IMGUI inspector stays the default.
+
+- **Turn it on:** Edit &raquo; Preferences &raquo; RNGNeeds &raquo; **UI Toolkit Inspector (Preview)**. Open Inspectors switch right away.
+- **Switch back at any time:** with the preview on, the Cog panel has a **Switch to IMGUI** button. Hovering the Cog shows which inspector you're using.
+- **Long lists:** dragging the stripe of a 500-item list stays responsive (about 5 ms per step, compared with about 100 ms in IMGUI).
+- **Odin Inspector:** the preview isn't available with Odin installed. Odin users keep the classic inspector.
+- **Known limit:** objects with many lists take longer to appear than in IMGUI.
+- This is a preview. Please let us know what feels different from the classic inspector.
+
+### New Features
+
+- **Hide Stripe:** a new header button hides the stripe for lists where you only need the rows.
+- **Hide Drawer Tooltips:** a new per-user preference, for when you know the drawer well and the tooltips get in the way.
+- **New Preferences page and Welcome window,** rebuilt in UI Toolkit:
+    - a new **Stored Drawer Settings** section, with Remove Unused, Reset All Drawers and Clear My UI State
+    - the plugin version in the header
+    - the Welcome window can now be opened at any time from **Window &raquo; RNGNeeds &raquo; Welcome Window**
+
+### Drawer Settings Storage (team-friendly)
+
+Drawer settings no longer live in `ProjectSettings/RNGNeedsSettings.asset`. They're now stored as small text files that record only what differs from the defaults:
+
+- **Shared appearance** (what your team sees): `ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json`
+- **Personal UI state** (foldouts and similar): `UserSettings/Packages/com.starphaselab.rngneeds/`, not committed
+
+The files are only written when something actually changes, so version control sees far fewer changes, and settings pulled from Git are merged in. **Your v1.1 settings migrate automatically** the first time you open the project, after a check that nothing is lost, and with a local backup. See <a href={PreferencesPage.Link + "#persistent-drawer-settings"}>Persistent Drawer Settings</a> for what to commit.
+
+### Samples
+
+- **URP is now the samples' default pipeline.** Using the Built-in pipeline? Run **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**.
+- The samples support both the **Input System** and the legacy Input Manager.
+- Each sample folder has its own assembly, with editor scripts in editor assemblies.
+- **Monster Spawner** shows each location's actual chance.
+- **Dice Roller** has its own fair D6.
+- **Dice Playground** guides you through changing the die, explains Maintain Pick Count, and has a smaller panel with a docs link.
+- **Attack Manager** picks from its lists, shows the results, explains probability influence, and compares designed and resulting probabilities.
+- Simpler card deck editor, learner comments throughout, and fixes for bugs found in review.
+- Sample drawer presets are now one editor-only file per sample, so they no longer end up in player builds.
+
+### Inspector Improvements
+
+- **Undo:**
+    - units changes and influence spread drags are their own named undo steps
+    - viewing a list never writes anything to it; a list without an ID gets one with your first edit
+- **Influence spread slider:** it's drawn by RNGNeeds itself, so it looks and works the same on every Unity version, including Unity 6.6+ and Unity 7.
+- **List names:** the drawer uses the label it's given, so Odin's `[LabelText]` works.
+- **Several objects selected:** if their lists have different item counts, the stripe is read-only.
+
+### Bug Fixes
+
+- **Inline edits:** typing a probability or weight could write to a different item after a removal, undo or reorder, or change an item that had been locked in the meantime.
+- **Errors in your own code** (`ItemColor`, `ItemInfo`, `ToString()`, `InfluenceInfo`) no longer break the inspector. A fallback is shown, and the error is logged once.
+- A class whose `ToString()` returns null now shows its type name instead of throwing.
+- Pasting a list with Odin's Copy/Paste threw an `ArgumentOutOfRangeException`.
+- A duplicated array element could share drawer settings with the original.
+- The inline fields could start an edit with an old value.
+- Reset Settings and Get New Drawer ID didn't update the depletable action.
+- Color, Curve and Gradient lists wrote a hidden setting just by being viewed.
+- The header menu arrow and section controls could react to the previous frame's layout.
+- **Unity 6.6+:** the drawer didn't compile, because `GetInstanceID` is gone there.
+- **Enter Play Mode Options without domain reload:** RNGNeeds now resets its state on every play mode entry. Registering a selection method again replaces it instead of warning.
+- The settings were sometimes not found again after they had been unloaded, and a drawer event subscription leaked.
+- The Welcome window no longer opens in batch mode, and opens only after the editor has loaded.
+- The Preferences page no longer uses reflection into Unity internals.
+- Inspector textures are imported as Editor GUI instead of sprites.
+
+### Other Changes
+
+- Minimum Unity version is **2022.3**. Old Unity 2020/2021 code paths were removed.
+- **Dependencies:** Collections 2.x is required, and Unity.Mathematics is now declared (it was only pulled in through Collections). Core is 0.2.0.
+- **Runtime:** the unused private field `ProbabilityItem.cachedProvider` was removed. There's no API change, and influence providers work as before.
 
 ---
 
