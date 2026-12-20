@@ -1,7 +1,7 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {Col, Note, Row} from "@/components/mdx";
 import {ImageX} from "@/components/ImageX";
-import {CustomizingListsPage} from "@/components/PageLinks";
+import {CustomizingListsPage, SupportPage} from "@/components/PageLinks";
 import preferencesWindow from '@/images/screenshots/preferences-window.png';
 export const description =
   'RNGNeedsプラグインのユーザー体験をカスタマイズしましょう。drawerの操作、ボタン表示、スクロール方向、テーマに基づいたビジュアル設定などのオプションについて学べます。'
@@ -25,9 +25,10 @@ RNGNeedsプラグインの「Preferences」セクションでは、ツールと�
 
 ### RNGNeeds Preferencesについて
 
-RNGNeedsには3種類の設定があります。
+RNGNeedsには4種類の設定があります。
 
-- **Global Preferences** - すべてのdrawerで共有される設定で、オプションのレベル、スクロール方向、グラデーションのカラー化、ロガー設定など、全体的な動作を定義します。
+- **Global Preferences** - すべてのdrawerで共有される設定で、オプションのレベル、スクロール方向、グラデーションのカラー化、ロガー設定など、全体的な動作を定義します。プロジェクトに保存されるため、チーム全員で共有されます。
+- **個人の設定** - **Hide Drawer Tooltips**と**UI Toolkit Inspector (Preview)**はあなただけに適用されます。プロジェクトではなく、ローカルの`UserSettings`フォルダに保存されます。
 - **Default Drawer Settings** - drawer固有の設定で、各新しいdrawerが最初に初期化（表示）されたときに適用されます。新しいdrawerごとに同じ設定を変更していると感じる場合に便利です。**Drawer Options &raquo; Default Drawer Settings**のPreferences Windowでデフォルト値を変更してください。
 - **Color Palettes** - すべてのdrawerで共有されるカラーテーマのリストです。パレットはdrawerに直接適用されるのではなく、drawerはパレット名への参照のみを保持します。これにより、既存のパレットをカスタマイズするとdrawerにも変更が反映されます。
 
@@ -37,16 +38,22 @@ RNGNeedsには3種類の設定があります。
 
 RNGNeedsの設定は、UnityプロジェクトのEditor設定の隣にあります。Preferences Windowを開くには、**Editor Menu Bar &raquo; Edit &raquo; Preferences &raquo; RNGNeeds**に移動してください。
 
+ページのヘッダーには、プラグインのバージョン、Global Preferencesとデフォルトのdrawer設定をリセットする**Reset Preferences**ボタン、そしてこのドキュメントへのリンクがあります。
+
 <Row>
   <Col>
       ### Global Preferences
       **Drawer Options Level** - drawerで「Basic」または「Advanced」オプションを選択します。Advancedを選ぶと、Seedingオプション、Depletable Listコントロール、Selection Methodドロップダウンなど、追加機能がdrawerに表示されます。
       
-      **Drawer Option Buttons** - drawer Headerに表示するボタンをFull、Compact、Informativeから選択します。Inspectorのスペースが限られている場合はCompactを使用してください。Informativeモード（推奨）では、設定がボタン内に直接表示されます。
+      **Drawer Section Buttons** - drawer Headerに表示するボタンをFull、Compact、Informativeから選択します。Inspectorのスペースが限られている場合はCompactを使用してください。Informativeモード（推奨）では、設定がボタン内に直接表示されます。
       
       **Drawer Display Options Buttons** - drawerヘッダーに個別の表示オプションボタンを表示するか、コンパクトなドロップダウンメニューにまとめるかを選択します。ドロップダウンメニューは狭いInspectorでスペースを節約するのに役立ちます。
       
-      **Inspector Refresh Mode** - レスポンシブなビジュアルオーサリングdrawerを実現するために、Inspectorは頻繁に再描画する必要があります。エディタが遅くなる場合は、マウスドラッグ中のみ再描画する「Optimized」オプションを試してください。ただし、設定変更などの他の操作の反応が若干遅くなる場合があります。
+      **Inspector Refresh Mode** - レスポンシブなビジュアルオーサリングdrawerを実現するために、Inspectorは頻繁に再描画する必要があります。エディタが遅くなる場合は、マウスドラッグ中のみ再描画する「Optimized」オプションを試してください。ただし、設定変更などの他の操作の反応が若干遅くなる場合があります。UI Toolkit Inspector（プレビュー）は変更された部分だけを再描画するため、この設定は使用しません。
+
+      **Hide Drawer Tooltips** - drawerのボタンのツールチップを非表示にします。drawerに慣れていて、ツールチップが邪魔になるときに使えます。この設定はあなただけのもので、プロジェクトではなく`UserSettings`に保存されます。
+
+      **UI Toolkit Inspector (Preview)** - ProbabilityListとPLCollectionを新しいUI Toolkit Inspectorで表示します。デフォルトではオフで、あなただけに適用されます。下の[UI Toolkit Inspector (Preview)](#ui-toolkit-inspector-preview)をご覧ください。
       
       **Invert Scroll Direction** - システム設定を補正するために使用します。例えばMacOSでは、「ナチュラル」スクロール方向が確率調整のスクロール操作時に逆に感じられる場合があります。
       
@@ -64,15 +71,25 @@ RNGNeedsの設定は、UnityプロジェクトのEditor設定の隣にありま�
 
       **Units Adjustment Shortcuts** - この設定グループを展開して、消耗アイテムのUnit調整に使用するキーボードショートカットをカスタマイズします。
 
+      ### Logger Settings
       
       **Editor Log Level** - エディタコンソールに表示するメッセージの種類を選択します。
       
       **Allow Log Colors** - エディタコンソールのカラーコードメッセージを有効または無効にします。
       
-      **Open RNGNeeds Welcome Window** - インストール後に表示されるWelcome Windowを表示するボタンです。
+      **Open RNGNeeds Welcome Window** - インストール後に表示されるWelcome Windowを表示するボタンです。**Window &raquo; RNGNeeds &raquo; Welcome Window**からも開けます。
       
       ### Default Drawer Settings
       **Default Drawer Settings** - 新しいdrawerはこれらの設定で初期化されます。展開すると、新しいdrawerのデフォルト設定が表示されます。
+
+      ### Stored Drawer Settings
+      このセクションには、カスタムの外観を持つdrawerの数と、あなたのUI状態が保存されているdrawerの数が表示されます（[Persistent Drawer Settings](#persistent-drawer-settings)を参照）。各ボタンは最初に確認を求め、`UserSettings/Packages/com.starphaselab.rngneeds/Backups`にバックアップを保存します。
+
+      **Remove Unused...** - 保存されているすべてのdrawerを、プロジェクトのシーン、プレハブ、アセット（Assetsフォルダとローカルまたは埋め込みパッケージ）から探し、使われなくなったdrawerの設定を削除します。バイナリでシリアライズされたファイルはスキャンできません。そのようなファイルがある場合は確認ダイアログに表示されます。それらのファイルだけが使用しているリストの設定も削除されるためです。
+
+      **Reset All Drawers...** - カスタムの外観を持つすべてのdrawerが、再びデフォルト設定（またはサンプルのプリセット）を使用します。開いているセクションなどのUI状態はそのまま残ります。
+
+      **Clear My UI State...** - 開いているdrawerのセクションをすべて閉じ、非表示にしたリストのエントリーを再び表示し、消耗リストのツールの値を消去します。影響するのはあなただけです。
       
       ### Palette Options
       **Export Palettes** - 現在のパレットリストをXMLとしてエクスポートできます。
@@ -84,7 +101,7 @@ RNGNeedsの設定は、UnityプロジェクトのEditor設定の隣にありま�
       **Color Palettes** - このリストを展開してパレットを編集します。既存のパレットの変更や新しいパレットの追加が可能です。
   </Col>
   <Col sticky>
-      <ImageX className="w-full h-auto" src={preferencesWindow} alt="RNGNeeds Inspectors" width={830} />
+      <ImageX className="w-full h-auto" src={preferencesWindow} alt="RNGNeeds Preferences" width={726} />
   </Col>
 </Row>
 
@@ -92,19 +109,47 @@ RNGNeedsの設定は、UnityプロジェクトのEditor設定の隣にありま�
 
 ---
 
-## Persistent Drawer Settings
+## UI Toolkit Inspector (Preview)
 
-RNGNeedsは各drawerの設定を個別に自動的に記録します。これにより、多数のオブジェクトを設計する際も整理された状態を保てます。このアプローチにより、Probability Listを設計しながらdrawerの外観を自由に変更でき、後で戻ってきたときも設定は変わらずそのまま残っています。すべてのオプションはコミットやバージョン管理でも保持されます。
+RNGNeeds v1.2では、UI Toolkitで作られた2つ目のInspectorが加わりました。見た目と操作は従来のInspectorと同じで、長いリストをよりスムーズに扱えます。これはオプトインのプレビューで、デフォルトは引き続き従来のIMGUI Inspectorです。
+
+**有効にする** - **Edit &raquo; Preferences &raquo; RNGNeeds**で**UI Toolkit Inspector (Preview)**をオンにします。開いているInspectorはすぐに切り替わります。ロックされたInspectorとPropertiesウィンドウは、開き直すと切り替わります。この設定はあなただけのもので、チームメンバーはそれぞれが選んだInspectorを使い続けます。
+
+**どちらのInspectorかを確認する** - drawerヘッダーのCogボタンにカーソルを合わせます。UI Toolkit Inspectorでは、ツールチップに「UI Toolkit inspector (preview)」と表示されます。
+
+**元に戻す** - プレビューが有効なとき、Cogパネルの下部に**Switch to IMGUI**ボタンがあります。設定をオフにするのと同じく、プレビューをオフにします。このボタンは一方向のみです。再びUI Toolkit Inspectorを使うには、**Edit &raquo; Preferences &raquo; RNGNeeds**でオンに戻してください。
 
 <Note>
-    Preferences Windowには、すべての設定をデフォルトにリセットするオプションがあり、デフォルトのdrawer設定もリセットされます。<br/>
-    設定はプロジェクトフォルダの**\/ProjectSettings\/RNGNeedsSettings.asset**に保存されています。<br/>
-    このファイルへの変更はバージョン管理に頻繁に表示されます。これは意図的な設計であり、作業中にすべての設定が引き継がれるようにするためです。<br/>
-    RNGNeedsの設定をコミットしたくない場合は、`.gitignore`ファイルに以下の行を追加してください：
+    **Odin Inspector** - Odin Inspectorがインストールされている間は、プレビューを利用できません。設定はグレーアウトされ、リストは従来のIMGUI Inspectorを使用します。
+
+    **既知の制限** - リストを多く含むオブジェクトは、IMGUI Inspectorより表示に時間がかかります。
+</Note>
+
+これはプレビューであり、皆さまのフィードバックが今後の改善につながります。従来のInspectorと見た目や動作が違うと感じた点があれば、メールまたはDiscordでお知らせください。どちらも<a href={SupportPage.Link}>{SupportPage.Title}</a>ページに掲載しています。
+
+---
+
+## Persistent Drawer Settings
+
+RNGNeedsは各drawerの設定を個別に自動的に記録します。これにより、多数のオブジェクトを設計する際も整理された状態を保てます。このアプローチにより、Probability Listを設計しながらdrawerの外観を自由に変更でき、後で戻ってきたときも設定は変わらずそのまま残っています。
+
+v1.2以降、各drawerの設定は2つに分けられ、小さなテキストファイルとして保存されます。
+
+- **共有の外観** - チーム全員に見えるもの：パレット、色、ストライプの高さ、表示する値、Hide Stripeなどのオプションです。**ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json**に保存され、バージョン管理にコミットすることを想定しています。
+- **個人のUI状態** - 開いているセクション、非表示にしたリストのエントリー、消耗リストのツールの値です。**UserSettings/Packages/com.starphaselab.rngneeds/**に保存され、コミットはしません。個人の設定とバックアップもこのフォルダにあります。
+
+デフォルトとの差分だけが保存されるため、一度も変更していないdrawerは何も追加しません。ファイルは実際に何かが変わったときだけ書き込まれるため、バージョン管理に現れる変更は以前より大幅に減ります。Gitからdrawer設定を取得すると、RNGNeedsはそれをマージします。このセッションで変更したdrawerはあなたの値を保ち、それ以外は取得した値になります。
+
+<Note>
+    **何をコミットするか** - **ProjectSettings**フォルダはいつもどおりコミットしてください。ここには`DrawerSettings.json`と、Global Preferences、デフォルトのdrawer設定、カラーパレットを引き続き保存している**ProjectSettings/RNGNeedsSettings.asset**が含まれます。RNGNeedsのために無視すべきものはありません。Unityの標準的な`.gitignore`は、すでに`UserSettings`フォルダを除外しています。含まれていない場合は、以下を追加してください：
     ```
-    # Ignore RNGNeedsSettings Asset
-    /[Pp]roject[Ss]ettings/RNGNeedsSettings.*
+    /[Uu]ser[Ss]ettings/
     ```
+    以前に`/[Pp]roject[Ss]ettings/RNGNeedsSettings.*`の行を`.gitignore`に追加していた場合は、削除してかまいません。このアセットにはdrawerごとの設定が含まれなくなったため、変更されることはほとんどありません。
+</Note>
+
+<Note>
+    **v1.1からのアップグレード** - drawer設定は以前`ProjectSettings/RNGNeedsSettings.asset`に保存されていました。v1.2でプロジェクト内のRNGNeedsが初めて使われたとき（Inspectorに最初のリストが表示されたとき、Preferencesページ、またはWelcomeウィンドウを開いたとき）、RNGNeedsはそれらを自動的に新しいファイルへ移行します。その前に、古いアセットのコピーを`UserSettings/Packages/com.starphaselab.rngneeds/RNGNeedsSettings-v1.1-backup.asset`に保存します。その後、すべてのdrawerが以前とまったく同じになることを確認します。確認に失敗した場合は古い設定が保持され、そのセッションではdrawerの変更が保存されず、エラーがログに記録されます。その場合はご報告ください。同じコミットから移行したチームメンバーは同一のファイルを得るため、結果を一度コミットすれば問題ありません。
 </Note>
 
 ---

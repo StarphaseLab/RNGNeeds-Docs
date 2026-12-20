@@ -44,16 +44,15 @@ RNGNeeds 附带了多种示例，帮助您快速上手并探索插件的众多�
 <ImageX className="w-full h-auto" src={installingSamplesAssetsFolder} alt="Samples in Assets Folder" width="1000"/>
 
 <Note>
-    **升级材质**
+    **渲染管线**
 
-    将示例导入 URP 或 HDRP 项目时，材质可能会显示为粉红色，需要进行转换。这是因为 RNGNeeds 使用内置渲染管线发布。
+    示例是为通用渲染管线（URP）制作的，因此在 URP 项目中无需任何转换即可正确显示。
 
-    **升级到 URP** - 使用 *Render Pipeline Converter*，参照
-    <a href="https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@16.0/manual/features/rp-converter.html" target="_blank" rel="noopener noreferrer">此指南。</a>
+    **使用内置渲染管线？** 导入示例后，请运行 **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**。它会将 Basic Samples 的材质切换为内置着色器，并为示例灯光设置在内置管线中显示正确的数值。您修改过的灯光会被保留。此命令无法撤销：要切换回 URP，请在 Package Manager 中重新导入示例。这会删除您在示例文件夹中的更改以及添加的文件，因此请先备份。
 
-    **升级到 HDRP** - 请参照
-    <a href="https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@16.0/manual/Upgrading-To-HDRP.html" target="_blank" rel="noopener noreferrer">此处</a>提供的指南。
+    示例不包含 HDRP 材质。
 
+    **输入** - 示例同时支持 **Input System** 包和旧版 **Input Manager**，会使用您项目中所用的那一种。
 </Note>
 
 ---

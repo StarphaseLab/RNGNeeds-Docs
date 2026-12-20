@@ -6,6 +6,7 @@ import {
   GuidePLCollection,
   GuideProbabilityInfluence,
   GuideSelectingDistinctValues,
+  PreferencesPage,
   SupportPage
 } from "@/components/PageLinks";
 
@@ -21,7 +22,11 @@ export const translationStatus = 'auto'
 
 # RNGNeeds Agent 技能包
 
-Codex、Claude Code、Cursor 等 AI 编程助手了解 Unity 的基础知识，但它们不了解 RNGNeeds。在没有额外上下文的情况下询问加权掉落，你大概率会得到一个用 `Random.Range` 手动实现的方案，完全无视插件的存在。RNGNeeds Agent 技能包解决了这个问题。只需安装一次，你的 AI 助手就能理解插件的功能、术语和设计模式，从而给出真正用到这些特性的回答。 {{ className: 'lead' }}
+AI 编程助手了解 Unity 的基础知识，但它们不了解 RNGNeeds。在没有额外上下文的情况下询问加权掉落，你大概率会得到一个用 `Random.Range` 手动实现的方案，完全无视插件的存在。RNGNeeds Agent 技能包解决了这个问题。只需安装一次，你的 AI 助手就能理解插件的功能、术语和设计模式，从而给出真正用到这些特性的回答。 {{ className: 'lead' }}
+
+<Note>
+  技能包对应 **RNGNeeds v1.2**（Unity 2022.3 或更新版本）。运行时 API 与 v1.1 相比没有变化，因此代码建议同样适用于 v1.1 项目。Inspector 和设置相关的内容仅适用于 v1.2。
+</Note>
 
 ---
 
@@ -29,9 +34,20 @@ Codex、Claude Code、Cursor 等 AI 编程助手了解 Unity 的基础知识，�
 
 Agent 技能包相当于一份背景资料。你在对话开始前交给 AI 助手，之后每当你的问题涉及相关主题时，它都会参考这份资料。可以把它理解为：向一个从没见过 RNGNeeds 的同事请教，和向一个花了一下午读过文档的同事请教，效果是完全不同的。
 
-举个具体例子：没有技能包时，你问 *"我需要宝箱的加权掉落"*，AI 会从零开始写一个自定义加权随机函数。安装了技能包之后，同样的问题会得到 `ProbabilityList<T>` 的配置方案、正确的 API 调用、Inspector 配置建议，以及在需要不重复掉落时使用重复防止或消耗型列表的提示。
+举个具体例子：没有技能包时，你问 *"我需要宝箱的加权掉落"*，AI 会从零开始写一个自定义加权随机函数。安装了技能包之后，同样的问题会得到 `ProbabilityList<T>` 的配置方案、正确的 API 调用、Inspector 配置建议，以及在每次掉落都必须不重复时使用消耗型列表的提示。
 
 技能包不会让 AI 变得完美——它只是让 AI 有了相关知识。和对待任何同事的建议一样，你仍然应该审查生成的代码并在 Unity 中测试。
+
+---
+
+## v1.2 新增内容 {{ id: 'whats-new-in-v1-2' }}
+
+技能包现在还涵盖：
+
+- **卡牌堆：** 在牌堆、手牌和弃牌堆之间抽牌、放牌和发牌，以及可在应用前检查的洗牌计划。
+- **v1.2 Inspector：** 抽屉设置的存储位置和应提交的文件、从 v1.1 升级、Preferences、UI Toolkit 预览以及 Hide Stripe。
+
+试试这样问：*"我们团队升级到了 RNGNeeds v1.2。应该提交哪些设置文件？"*
 
 ---
 
@@ -47,7 +63,7 @@ Agent 技能包相当于一份背景资料。你在对话开始前交给 AI 助�
 
 ### skills.sh（适用于其他 AI 助手）
 
-如果你的编程助手支持 skills.sh 生态系统（Codex、Claude Code、Cursor 等），可以通过以下命令安装：
+如果你的编程助手支持 skills.sh，可以通过以下命令安装：
 
 ```bash
 npx skills add StarphaseLab/rngneeds-unity-skill --skill rngneeds-unity
@@ -75,7 +91,7 @@ npx skills add StarphaseLab/rngneeds-unity-skill --skill rngneeds-unity
 - *"我有按区域分组的刷怪表：森林、洞穴和遗迹，每个区域有独立的加权敌人列表。应该用 PLCollection 吗？"*
 - *"我的 PickValue() 有时返回默认值，不知道为什么。这是我的配置——应该检查什么？"*
 - *"我想让敌人的攻击概率随着血量下降而变化。RNGNeeds 的哪个功能适合这个需求？能给个小例子吗？"*
-- *"我需要一个卡牌抽取系统，抽出的卡从牌堆中移除，直到重新洗牌。这是消耗型列表吗？"*
+- *"我需要一个牌堆：玩家从顶部抽牌，弃到单独的弃牌堆，之后再把弃牌洗回牌堆。该怎么设置？"*
 
 如果回答过于笼统，或者没有提到 RNGNeeds 的具体功能名称，通常说明技能包未正确加载——请检查安装状态。
 
@@ -95,6 +111,7 @@ AI 助手很有用，但并非万无一失。养成好习惯：提交前审查�
 - <a href={GuideProbabilityInfluence.Link}>{GuideProbabilityInfluence.Title}</a>
 - <a href={GuidePLCollection.Link}>{GuidePLCollection.Title}</a>
 - <a href={GuideDepletableList.Link}>{GuideDepletableList.Title}</a>
+- <a href={PreferencesPage.Link}>{PreferencesPage.Title}</a>（抽屉设置以及应提交的文件）
 
 更希望获得真人帮助？请访问我们的<a href={SupportPage.Link}>{SupportPage.Title}</a>页面。
 

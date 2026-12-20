@@ -1,5 +1,5 @@
 import {HeroPattern} from "@/components/HeroPattern";
-import {AIAgentsPage} from "@/components/PageLinks";
+import {AIAgentsPage, PreferencesPage} from "@/components/PageLinks";
 export const description =
   'RNGNeeds Unity plugin changelog — version history, new features, bug fixes, and updates for every release.'
 
@@ -13,7 +13,7 @@ Once a new version is approved by the Asset Store, we'll promptly update the doc
 
 ---
 
-## v1.2.0 Submitted 20 December 2026 [Pending Asset Store Review]
+## v1.2.0 Released 20 December 2026
 
 *RNGNeeds v1.2 requires **Unity 2022.3 or newer**. Projects on Unity 2020 or 2021 can stay on v1.1. As always, make a backup of your project before updating.*
 
@@ -44,7 +44,7 @@ Drawer settings no longer live in `ProjectSettings/RNGNeedsSettings.asset`. They
 - **Shared appearance** (what your team sees): `ProjectSettings/Packages/com.starphaselab.rngneeds/DrawerSettings.json`
 - **Personal UI state** (foldouts and similar): `UserSettings/Packages/com.starphaselab.rngneeds/`, not committed
 
-The files are only written when something actually changes, so version control sees far fewer changes, and settings pulled from Git are merged in. **Your v1.1 settings migrate automatically** the first time RNGNeeds is used in the project with v1.2 (the first list shown in an Inspector, or the Preferences page), after a check that nothing is lost, and with a local backup.
+The files are only written when something actually changes, so version control sees far fewer changes, and settings pulled from Git are merged in. **Your v1.1 settings migrate automatically** the first time RNGNeeds is used in the project with v1.2 (the first list shown in an Inspector, or the Preferences page), after a check that nothing is lost, and with a local backup. See <a href={PreferencesPage.Link + "#persistent-drawer-settings"}>Persistent Drawer Settings</a> for what to commit.
 
 ### Samples
 
