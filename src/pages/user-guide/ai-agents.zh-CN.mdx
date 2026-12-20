@@ -22,7 +22,7 @@ export const translationStatus = 'auto'
 
 # RNGNeeds Agent 技能包
 
-Codex、Claude Code、Cursor 等 AI 编程助手了解 Unity 的基础知识，但它们不了解 RNGNeeds。在没有额外上下文的情况下询问加权掉落，你大概率会得到一个用 `Random.Range` 手动实现的方案，完全无视插件的存在。RNGNeeds Agent 技能包解决了这个问题。只需安装一次，你的 AI 助手就能理解插件的功能、术语和设计模式，从而给出真正用到这些特性的回答。 {{ className: 'lead' }}
+AI 编程助手了解 Unity 的基础知识，但它们不了解 RNGNeeds。在没有额外上下文的情况下询问加权掉落，你大概率会得到一个用 `Random.Range` 手动实现的方案，完全无视插件的存在。RNGNeeds Agent 技能包解决了这个问题。只需安装一次，你的 AI 助手就能理解插件的功能、术语和设计模式，从而给出真正用到这些特性的回答。 {{ className: 'lead' }}
 
 <Note>
   技能包对应 **RNGNeeds v1.2**（Unity 2022.3 或更新版本）。运行时 API 与 v1.1 相比没有变化，因此代码建议同样适用于 v1.1 项目。Inspector 和设置相关的内容仅适用于 v1.2。
@@ -63,7 +63,7 @@ Agent 技能包相当于一份背景资料。你在对话开始前交给 AI 助�
 
 ### skills.sh（适用于其他 AI 助手）
 
-如果你的编程助手支持 skills.sh 生态系统（Codex、Claude Code、Cursor 等），可以通过以下命令安装：
+如果你的编程助手支持 skills.sh，可以通过以下命令安装：
 
 ```bash
 npx skills add StarphaseLab/rngneeds-unity-skill --skill rngneeds-unity
