@@ -1,5 +1,8 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {Note} from "@/components/mdx";
+import {ImageX} from "@/components/ImageX";
+
+import samplesAttackManagerScene from '@/images/screenshots/samples-attack-manager-scene.png';
 import { ProbabilityInfluencePage, TerminologyPage } from "@/components/PageLinks";
 
 export const translationStatus = 'auto'
@@ -25,6 +28,8 @@ Intermediate Samples の **AttackManager** シーンを開き、Play Mode に入
 4. **Normalization（正規化）** - 影響を受けた確率は、合計が 100% にならないことがあるため、リストがそれらを正規化します。その結果が、攻撃で各ダメージタイプがピックされる確率です。
 
 2本のバーで、**Designed**（設計された確率）と **Resulting**（結果としての確率）を比べられます。どちらも全幅で表示されるので、各部分が縮んだり広がったりする様子がわかります。バーの下の線は、最後にピックされたものを示します。
+
+<ImageX className="w-full h-auto" src={samplesAttackManagerScene} alt="Samples Attack Manager Scene" width="1000"/>
 
 ---
 

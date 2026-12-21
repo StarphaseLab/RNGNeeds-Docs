@@ -1,5 +1,8 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {Note} from "@/components/mdx";
+import {ImageX} from "@/components/ImageX";
+
+import samplesAttackManagerScene from '@/images/screenshots/samples-attack-manager-scene.png';
 import { ProbabilityInfluencePage, TerminologyPage } from "@/components/PageLinks";
 
 export const description =
@@ -23,6 +26,8 @@ Open the **AttackManager** scene from the Intermediate Samples and enter Play Mo
 4. **Normalization** - the influenced probabilities may no longer add up to 100%, so the list normalizes them. The result is the chance that an attack picks each damage type.
 
 Two bars compare the **Designed** and **Resulting** probabilities. Both are full width, so you can see each part shrink or grow. The line under the bar marks the last pick.
+
+<ImageX className="w-full h-auto" src={samplesAttackManagerScene} alt="Samples Attack Manager Scene" width="1000"/>
 
 ---
 
