@@ -1,6 +1,6 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {ImageX} from "@/components/ImageX";
-import { SupportPage, SamplesDicePlaygroundPage, SamplesRandomAudioPage, SamplesMonsterSpawnerPage } from "@/components/PageLinks";
+import { SupportPage, SamplesDicePlaygroundPage, SamplesRandomAudioPage, SamplesMonsterSpawnerPage, SamplesAttackManagerPage } from "@/components/PageLinks";
 import installingSamplesPackageManager from '@/images/screenshots/installing-samples-manager.png';
 import installingSamplesAssetsFolder from '@/images/screenshots/installing-samples-assets-folder.png';
 import {DISCORD_LINK} from "@/components/RLinks";
@@ -39,7 +39,9 @@ RNGNeeds の横にある矢印をクリックして詳細を展開します。�
 
 **ステップ 4：Assets フォルダー内のサンプルを確認する**
 
-サンプルがインポートされると、プロジェクトの Assets フォルダー内に表示されます。自由に探索・実験してみてください。
+サンプルがインポートされると、プロジェクトの Assets フォルダー内の `Samples/RNGNeeds/<version>` に表示されます。自由に探索・実験してみてください。
+
+RNGNeeds のバージョンごとに、サンプルは別々のフォルダーにインポートされます。アップデートするときは、新しいサンプルをインポートする前に古いサンプルフォルダーを削除するか、Package Manager に置き換えてもらいましょう。
 
 <ImageX className="w-full h-auto" src={installingSamplesAssetsFolder} alt="Samples in Assets Folder" width="1000"/>
 
@@ -48,11 +50,13 @@ RNGNeeds の横にある矢印をクリックして詳細を展開します。�
 
     サンプルは Universal Render Pipeline（URP）向けに作られているため、URP プロジェクトでは変換なしで正しく表示されます。
 
-    **ビルトインレンダーパイプラインをお使いの場合** - サンプルをインポートした後、**Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights** を実行してください。Basic Samples のマテリアルをビルトインのシェーダーに切り替え、サンプルのライトをビルトインで正しく見える値にします。変更したライトはそのまま残ります。このコマンドは元に戻せません。URP に戻すには、Package Manager でサンプルを再インポートしてください。その場合、サンプルフォルダー内の変更と追加したファイルは削除されるため、先にバックアップしてください。
+    **ビルトインレンダーパイプラインをお使いの場合** - サンプルをインポートした後、**Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights** を実行してください。実行前に確認のダイアログが表示され、その後 Basic Samples のマテリアルをビルトインのシェーダーに切り替え、サンプルのライトをビルトインで正しく見える値にします。変更したライトはそのまま残ります。このコマンドは元に戻せません。URP に戻すには、Package Manager でサンプルを再インポートしてください。その場合、サンプルフォルダー内の変更と追加したファイルは削除されるため、先にバックアップしてください。
 
-    サンプルには HDRP 用のマテリアルは含まれていません。
+    サンプルには HDRP 用のマテリアルは含まれていません。HDRP プロジェクトでは、HDRP 自体のツールで変換してください。
 
     **入力** - サンプルは **Input System** パッケージと従来の **Input Manager** の両方に対応しており、プロジェクトで使用している方で動作します。
+
+    **TextMesh Pro** - サンプルの UI には TextMesh Pro を使っています。サンプルシーンを開いたときに TMP Essential Resources のインポートを求められたら、インポートしてください。
 </Note>
 
 ---
@@ -62,13 +66,23 @@ RNGNeeds の横にある矢印をクリックして詳細を展開します。�
 RNGNeeds に付属するサンプルは、さまざまなユースケースとシナリオをカバーしています。コードを詳しく読み、設定を調整して、すべてがどのように動作するかを確かめてみてください。
 これらのサンプルは教育的かつ刺激的なものとして設計されており、開発の土台として活用していただけます。
 
-以下は、用意されているサンプルの簡単な概要です。
+用意されているサンプルは次のとおりです。
 
-- <a href={SamplesDicePlaygroundPage.Link}>{SamplesDicePlaygroundPage.Title}</a> - さまざまなダイスロールと組み合わせをシミュレートします。
+**Basic Samples**
+
+- <a href={SamplesDicePlaygroundPage.Link}>{SamplesDicePlaygroundPage.Title}</a> - 物理ダイスを転がして、ピック数、無効なアイテム、Maintain Pick Count の仕組みを確かめます。
 - <a href={SamplesRandomAudioPage.Link}>{SamplesRandomAudioPage.Title}</a> - 確率の変化によるキャラクターのレスポンスをデザインします。
-- <a href={SamplesMonsterSpawnerPage.Link}>{SamplesMonsterSpawnerPage.Title}</a> - 確率に基づいてさまざまなモンスターのスポーンを制御します。
+- <a href={SamplesMonsterSpawnerPage.Link}>{SamplesMonsterSpawnerPage.Title}</a> - プレイヤーのいる場所の近くにモンスターをスポーンさせます。Probability Influence と各場所の実際の確率を画面で確認できます。
+
+**Intermediate Samples**
+
+- <a href={SamplesAttackManagerPage.Link}>{SamplesAttackManagerPage.Title}</a> - プレイヤーのレベルで Critical Strike の確率が変わる様子を、ステップごとに解説します。
+- **Card Deck** - レシピからデッキを組み立て、Depletable List とカードデッキ拡張を使ってドロー、シャッフル、配札を行います。
 - **Treasure Chest** - 異なるレアリティレベルを持つモジュラーなルートテーブルを作成します。
-- **Card Deck Builder** - ドロー、シャッフルなどの操作を含むカードデッキを管理します。
+
+**Advanced Samples**
+
+- **Card Battle** - エディターウィンドウで遊べる小さなカードゲームです。山札、手札、捨て札（墓地）を Probability List で作っています。
 
 これらのサンプルを自由に改変して、ご自身のプロジェクトに組み込んでください。RNGNeeds のパワーと柔軟性を理解する手助けとなるよう設計されています。
 

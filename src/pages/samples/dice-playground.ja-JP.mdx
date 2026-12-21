@@ -24,7 +24,7 @@ RNGNeeds の Dice Playground で、バーチャルダイスロールの世界を
 
 ## Die（ScriptableObject）
 
-**/Dice** フォルダ内には、1D6、2D4 などいくつかの `Die` ScriptableObject が用意されています。
+**/Dice** フォルダ内には、1D6、1D6 Fair、2D4、1D10 Biased など、いくつかの `Die` ScriptableObject が用意されています。
 これらを編集して特定の動作を持つダイスを作成したり、**Create » RNGNeeds » Dice Playground » Die** から独自のダイスを作成したりすることができます。
 
 <ImageX className="w-full h-auto" src={samplesBiasedDie} alt="Samples Biased Die" width="1000"/>
@@ -32,6 +32,7 @@ RNGNeeds の Dice Playground で、バーチャルダイスロールの世界を
 ## Dice Roller（ScriptableObject）
 
 同フォルダには `Dice Roller` ScriptableObject も見つかります。この便利なツールには専用の Inspector が搭載されており、作成したダイスをドラッグしてロールすることができます。
+6面ダイスのロールには **1D6 Fair** を使います。すべての面が有効なダイスなので、毎回のロールで必ず結果が出ます。
 Dice Roller は各ダイスのロール結果を表示し、合計値も計算します。このシステムを自分のプロジェクトに組み込んでそのまま使用できます。
 DiceRoller に `.RollDice()` を呼び出すだけで、ロール結果の合計を `int` 型で返します。
 
@@ -50,7 +51,7 @@ DiceRoller に `.RollDice()` を呼び出すだけで、ロール結果の合計
 ## Dice Playground（シーン）
 
 最後に、**DicePlayground シーン**があります。これは Die オブジェクトと連携するよう設計された決定論的なダイスローラーシミュレーターです。
-Play Mode に入り、「Roll Dice」ボタンをクリックしてください。ダイスは事前に決定された結果とともに物理的に転がります。フレームに入る前に結果を確認できます。
+Play Mode に入り、**Roll 10 Dice** をクリックしてください。ダイスは事前に決定された結果とともに物理的に転がります。先に RNGNeeds が値をピックし、ダイスはその目で止まります。
 
 <ImageX className="w-full h-auto" src={samplesDicePlaygroundScene} alt="Samples Dice Playground Scene" width="1000"/>
 
@@ -62,15 +63,23 @@ Play Mode に入り、「Roll Dice」ボタンをクリックしてください�
     アタッチされている `DiceSimulator` スクリプトを見つけ、カスタムの6面ダイスを割り当ててください。
 </Note>
 
-**ピック数と無効なアイテム** — デフォルトでは、割り当てられた `1D6` ダイスはリスト内に有効なアイテムが1つだけあります。それが **one**（1の面）です。つまり、確率が合致した場合にのみその値がピックされます。
-ランダムピックで無効なアイテム（例：6の面）が選ばれた場合、ピックは失敗し何も返されません。ここで `Maintain Pick Count` 機能が役立ちます。
+### ピック数と無効なアイテム
 
-シーン内では、スライダーを使ってロールするダイスの数を制御できます。また、**Maintain Pick Count** トグルを有効・無効にすることで、選択が希望のピック数を維持するかどうかも制御できます。
-無効にした場合、実際にロールされるダイスの数は少なくなり、選択を通過したものだけになります。
+このシーンは、画面の手順に沿って進める小さな体験型レッスンです。シーンの `1D6` ダイスは、**1** の面だけが 40% で有効になっています。ほかの面は無効ですが、リストには残っているのでピックされることがあります。
+
+1. **Roll 10 Dice** を何回か押してみましょう。無効な面がピックされると、そのピックは無視されて **X** と表示されます。そのため、指定より少ないダイスしか出ません。平均すると4個ほどです。
+2. **Maintain Pick Count** をオンにして、もう一度ロールします。今度は希望のピック数に届くまで選択が続くので、1 が10個出ます。
+3. **Show Die** をクリックすると、Inspector でダイスが開きます。ほかの面も有効にして、両方の設定を試してみましょう。ダイスは Pick セクションが展開された状態で開きます。
+
+ダイスへの変更は、Play Mode 中でもそのまま残ります。**Reset Die** で面、オッズ、Maintain Pick Count を元に戻せます（この操作は Undo できます）。スライダーでは、ロールするダイスの数を設定します。
+
+<Note>
+    このシーンでは `TryPickValue` でダイスを1つずつピックしているので、どのピックが無視されたかを表示できます。`PickValues(10)` でも確率は同じですが、返されるのは成功したピックだけです。
+</Note>
 
 ピック数の詳細については
 <a href={DesigningAListPage.Link + "#pick-counts"}>{DesigningAListPage.Title}</a> ページを、無効なアイテムの動作については
-<a href={SelectingValuesPage.Link + "#disabled-items"}>{SelectingValuesPage.Title}</a> ページをご覧ください。
+<a href={SelectingValuesPage.Link + "#disabled-items"}>{SelectingValuesPage.Title}</a> ページをご覧ください。画面上のパネルからもリンクしています。
 
 <Note>
     ***ご注意：*** ダイスシミュレーターは現在6面ダイスのみに対応しています。ただし、拡張可能な設計になっています。

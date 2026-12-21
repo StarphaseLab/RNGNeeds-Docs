@@ -27,7 +27,8 @@ If prompted, make sure all files are checked in the Import Unity Package dialog 
 
 **4. Verify the Installation**<br/>
 After the import is complete, a Welcome Window should pop up.
-It provides handy links to our documentation, a getting started guide, instructions for importing samples, and a direct shortcut to the RNGNeeds preferences window.
+It provides handy links to our documentation, a quick start guide, the samples, the API reference and what's new in this version, instructions for importing samples, and a direct shortcut to the RNGNeeds preferences window.
+You can open it again at any time from **Window &raquo; RNGNeeds &raquo; Welcome Window**.
 
 To verify the installation, open RNGNeeds Preferences Window by either clicking on the shortcut button, or navigate through the Unity Menu:
 

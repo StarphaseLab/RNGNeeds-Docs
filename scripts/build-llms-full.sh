@@ -39,6 +39,7 @@ PAGES=(
   "samples/dice-playground.mdx"
   "samples/random-audio.mdx"
   "samples/monster-spawner.mdx"
+  "samples/attack-manager.mdx"
   "samples/basic-samples.mdx"
   "samples/intermediate-samples.mdx"
   "samples/advanced-samples.mdx"

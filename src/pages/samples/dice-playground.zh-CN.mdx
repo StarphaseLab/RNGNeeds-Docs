@@ -23,13 +23,13 @@ export const description =
 
 ## The Die（Scriptable Object）
 
-在 **/Dice** 文件夹中，您会找到若干个 `Die` Scriptable Object，例如 1D6、2D4 等。您可以修改它们以创建具有特定行为的骰子，也可以通过 **Create » RNGNeeds » Dice Playground » Die** 创建自己的骰子。
+在 **/Dice** 文件夹中，您会找到若干个 `Die` Scriptable Object，例如 1D6、1D6 Fair、2D4 和 1D10 Biased。您可以修改它们以创建具有特定行为的骰子，也可以通过 **Create » RNGNeeds » Dice Playground » Die** 创建自己的骰子。
 
 <ImageX className="w-full h-auto" src={samplesBiasedDie} alt="Samples Biased Die" width="1000"/>
 
 ## The Dice Roller（Scriptable Object）
 
-同样在该文件夹中，您还会发现一个 `Dice Roller` Scriptable Object。这个实用工具提供了一个专属 Inspector，允许您拖入已创建的骰子并进行投掷。Dice Roller 会显示每个 Die 的投掷结果，并汇总所有点数。您可以将此系统集成到自己的项目中并直接使用——只需调用 DiceRoller 的 `.RollDice()`，它将返回一个表示点数总和的 `int`。
+同样在该文件夹中，您还会发现一个 `Dice Roller` Scriptable Object。这个实用工具提供了一个专属 Inspector，允许您拖入已创建的骰子并进行投掷。它的六面骰投掷使用 **1D6 Fair**，这是一个所有面都已启用的骰子，因此每次投掷都会有结果。Dice Roller 会显示每个 Die 的投掷结果，并汇总所有点数。您可以将此系统集成到自己的项目中并直接使用——只需调用 DiceRoller 的 `.RollDice()`，它将返回一个表示点数总和的 `int`。
 
 <ImageX className="w-full h-auto" src={samplesDiceRoller} alt="Samples Dice Roller" width="1000"/>
 
@@ -45,7 +45,7 @@ export const description =
 
 ## Dice Playground（场景）
 
-最后但同样重要的是，您会找到一个 **DicePlayground 场景**。这是一个确定性骰子投掷模拟器，专为配合 Die 对象使用而设计。进入 Play Mode 并点击 Roll Dice 按钮，骰子将以物理方式滚落到平面上，且结果是预先确定的——您可以在骰子入镜之前就看到最终点数。
+最后但同样重要的是，您会找到一个 **DicePlayground 场景**。这是一个确定性骰子投掷模拟器，专为配合 Die 对象使用而设计。进入 Play Mode 并点击 **Roll 10 Dice**，骰子将以物理方式滚落到平面上，且结果是预先确定的——RNGNeeds 会先选出点数，骰子再落到对应的面上。
 
 <ImageX className="w-full h-auto" src={samplesDicePlaygroundScene} alt="Samples Dice Playground Scene" width="1000"/>
 
@@ -55,11 +55,21 @@ export const description =
     如果您想使用确定性模拟来实验带偏置的六面骰，请在 DicePlayground 场景中导航到 **DICE THROWER** GameObject，找到挂载的 `DiceSimulator` 脚本，并为其指定您的自定义六面骰。
 </Note>
 
-**Pick Counts 与禁用项目** — 默认情况下，已指定的 `1D6` Die 在列表中只有一个启用项，即点数面 **one**。这意味着列表只会在概率满足条件时选取该值。如果随机抽取命中了一个禁用项（例如点数面 six），则本次抽取将失败并返回空值。这正是 `Maintain Pick Count` 功能发挥作用的场景。
+### Pick Counts 与禁用项目
 
-在场景中，您可以通过滑块控制投掷的骰子数量，也可以通过启用或禁用 **Maintain Pick Count** 开关来控制是否强制满足目标抽取数量。若禁用该功能，实际投掷的骰子数将减少，仅保留通过筛选的那些。
+这个场景是一堂小小的实践课，屏幕上会提示您一步步操作。场景中的 `1D6` Die 只启用了点数面 **1**，概率为 40%。其他面虽然被禁用，但仍在列表中，所以仍然可能被选中。
 
-您可以在 <a href={DesigningAListPage.Link + "#pick-counts"}>{DesigningAListPage.Title}</a> 页面了解更多关于 Pick Count 的内容，以及在 <a href={SelectingValuesPage.Link + "#disabled-items"}>{SelectingValuesPage.Title}</a> 页面了解禁用项目的工作原理。
+1. 多点几次 **Roll 10 Dice**。当选中了被禁用的面时，这次选取会被忽略并显示为 **X**，因此得到的骰子会比您要求的少——平均大约四个。
+2. 开启 **Maintain Pick Count** 后再投一次。现在选取会一直进行，直到达到目标选取数量：十个 1。
+3. 点击 **Show Die** 在 Inspector 中打开这个 Die，启用更多的面，并试试这两种选项。打开时 Die 的 Pick 区域会自动展开。
+
+对 Die 的更改会被保留，即使在 Play Mode 中也是如此。**Reset Die** 会恢复它的面、概率和 Maintain Pick Count，而且可以撤销。滑块用于设置要投掷的骰子数量。
+
+<Note>
+    场景使用 `TryPickValue` 逐个选取骰子，这样就能显示哪些选取被忽略了。`PickValues(10)` 的几率相同，但只会返回成功的选取。
+</Note>
+
+您可以在 <a href={DesigningAListPage.Link + "#pick-counts"}>{DesigningAListPage.Title}</a> 页面了解更多关于 Pick Count 的内容，以及在 <a href={SelectingValuesPage.Link + "#disabled-items"}>{SelectingValuesPage.Title}</a> 页面了解禁用项目的工作原理。屏幕上的面板也有指向这些页面的链接。
 
 <Note>
     ***请注意：*** 骰子模拟器目前仅支持六面骰。不过，我们在设计时已考虑到可扩展性。若要使其支持其他类型的骰子（例如十面骰），需要为其配置一个自定义的 `Die Face Data` Scriptable Object。虽然这在很大程度上超出了 RNGNeeds 及其示例用法的范围，但如果您需要关于如何扩展模拟器的提示，欢迎加入我们的 <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">Discord 服务器</a>，随时提问。
