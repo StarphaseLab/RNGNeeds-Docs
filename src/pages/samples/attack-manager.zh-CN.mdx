@@ -1,5 +1,8 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {Note} from "@/components/mdx";
+import {ImageX} from "@/components/ImageX";
+
+import samplesAttackManagerScene from '@/images/screenshots/samples-attack-manager-scene.png';
 import { ProbabilityInfluencePage, TerminologyPage } from "@/components/PageLinks";
 
 export const description =
@@ -25,6 +28,8 @@ export const translationStatus = 'auto'
 4. **Normalization** - 受影响后的概率加起来可能不再是 100%，因此列表会对它们进行归一化。结果就是一次攻击选中各伤害类型的几率。
 
 两条概率条对比 **Designed**（设计）概率和 **Resulting**（结果）概率。两条都是满宽，因此您可以看到每一部分是缩小还是变大。概率条下方的线标出上一次选取的结果。
+
+<ImageX className="w-full h-auto" src={samplesAttackManagerScene} alt="Samples Attack Manager Scene" width="1000"/>
 
 ---
 
