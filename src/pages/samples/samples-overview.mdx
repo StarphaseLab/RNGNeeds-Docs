@@ -1,6 +1,6 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {ImageX} from "@/components/ImageX";
-import { SupportPage, SamplesDicePlaygroundPage, SamplesRandomAudioPage, SamplesMonsterSpawnerPage } from "@/components/PageLinks";
+import { SupportPage, SamplesDicePlaygroundPage, SamplesRandomAudioPage, SamplesMonsterSpawnerPage, SamplesAttackManagerPage } from "@/components/PageLinks";
 import installingSamplesPackageManager from '@/images/screenshots/installing-samples-manager.png';
 import installingSamplesAssetsFolder from '@/images/screenshots/installing-samples-assets-folder.png';
 import {DISCORD_LINK} from "@/components/RLinks";
@@ -38,7 +38,9 @@ Click on the arrow next to RNGNeeds to expand the details. You'll find an "Impor
 
 **Step 4: Locate Samples in Assets Folder**
 
-Once the samples are imported, you'll find them in the Assets folder of your project. You can now explore and experiment with them as you wish.
+Once the samples are imported, you'll find them in the Assets folder of your project, under `Samples/RNGNeeds/<version>`. You can now explore and experiment with them as you wish.
+
+Each RNGNeeds version imports its samples into its own folder. When you update, remove the older sample folder before importing the new samples, or let Package Manager replace them.
 
 <ImageX className="w-full h-auto" src={installingSamplesAssetsFolder} alt="Samples in Assets Folder" width="1000"/>
 
@@ -47,11 +49,13 @@ Once the samples are imported, you'll find them in the Assets folder of your pro
 
     The samples are made for the Universal Render Pipeline (URP), so they look right in a URP project without any conversion.
 
-    **Using the Built-in Render Pipeline?** After importing the samples, run **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**. It switches the materials of the Basic Samples to Built-in shaders and gives the sample lights values that look right in Built-in. Lights you have changed are kept. The command can't be undone: to go back to URP, reimport the samples in Package Manager. That deletes your changes and any files you added to the sample folders, so back them up first.
+    **Using the Built-in Render Pipeline?** After importing the samples, run **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**. It asks before it starts, then switches the materials of the Basic Samples to Built-in shaders and gives the sample lights values that look right in Built-in. Lights you have changed are kept. The command can't be undone: to go back to URP, reimport the samples in Package Manager. That deletes your changes and any files you added to the sample folders, so back them up first.
 
-    The samples don't include HDRP materials.
+    The samples don't include HDRP materials. In an HDRP project, convert them with HDRP's own tools.
 
     **Input** - The samples work with both the **Input System** package and the legacy **Input Manager**, whichever your project uses.
+
+    **TextMesh Pro** - The sample UI uses TextMesh Pro. If Unity asks to import the TMP Essential Resources when you open a sample scene, accept it.
 </Note>
 
 ---
@@ -61,13 +65,23 @@ Once the samples are imported, you'll find them in the Assets folder of your pro
 The samples provided with RNGNeeds cover various use cases and scenarios. Feel free to dive into the code, tweak settings, and see how everything works. 
 These samples are designed to be both educational and inspirational, giving you a solid foundation to build upon.
 
-Here's a brief overview of some of the samples you'll find:
+Here's what you'll find:
 
-- <a href={SamplesDicePlaygroundPage.Link}>{SamplesDicePlaygroundPage.Title}</a> - Simulate various dice rolls and combinations.
+**Basic Samples**
+
+- <a href={SamplesDicePlaygroundPage.Link}>{SamplesDicePlaygroundPage.Title}</a> - Roll physical dice and see how pick counts, disabled items and Maintain Pick Count work.
 - <a href={SamplesRandomAudioPage.Link}>{SamplesRandomAudioPage.Title}</a> - Design character responses with varying probability.
-- <a href={SamplesMonsterSpawnerPage.Link}>{SamplesMonsterSpawnerPage.Title}</a> - Control the spawning of different monsters based on probabilities.
+- <a href={SamplesMonsterSpawnerPage.Link}>{SamplesMonsterSpawnerPage.Title}</a> - Spawn monsters where the player is, with probability influence and each location's actual chance on screen.
+
+**Intermediate Samples**
+
+- <a href={SamplesAttackManagerPage.Link}>{SamplesAttackManagerPage.Title}</a> - The player's level drives the chance of a Critical Strike, explained step by step.
+- **Card Deck** - Build a deck from recipes, then draw, shuffle and deal with depletable lists and the card deck extensions.
 - **Treasure Chest** - Create modular loot tables with different rarity levels.
-- **Card Deck Builder** - Manage a deck of cards with draw, shuffle, and other operations.
+
+**Advanced Samples**
+
+- **Card Battle** - A complete little card game in an editor window, with draw piles, hands and graveyards made from probability lists.
 
 Feel free to modify these samples and integrate them into your own projects. They're here to help you understand the power and flexibility of RNGNeeds.
 

@@ -1,6 +1,6 @@
 import {HeroPattern} from "@/components/HeroPattern";
 import {ImageX} from "@/components/ImageX";
-import { SupportPage, SamplesDicePlaygroundPage, SamplesRandomAudioPage, SamplesMonsterSpawnerPage } from "@/components/PageLinks";
+import { SupportPage, SamplesDicePlaygroundPage, SamplesRandomAudioPage, SamplesMonsterSpawnerPage, SamplesAttackManagerPage } from "@/components/PageLinks";
 import installingSamplesPackageManager from '@/images/screenshots/installing-samples-manager.png';
 import installingSamplesAssetsFolder from '@/images/screenshots/installing-samples-assets-folder.png';
 import {DISCORD_LINK} from "@/components/RLinks";
@@ -39,7 +39,9 @@ RNGNeeds 附带了多种示例，帮助您快速上手并探索插件的众多�
 
 **第四步：在 Assets 文件夹中找到示例**
 
-示例导入完成后，您可以在项目的 Assets 文件夹中找到它们。现在可以随意探索和试验这些示例了。
+示例导入完成后，您可以在项目的 Assets 文件夹中的 `Samples/RNGNeeds/<version>` 下找到它们。现在可以随意探索和试验这些示例了。
+
+每个 RNGNeeds 版本都会把示例导入到各自的文件夹中。更新时，请先删除旧的示例文件夹再导入新示例，或者让 Package Manager 替换它们。
 
 <ImageX className="w-full h-auto" src={installingSamplesAssetsFolder} alt="Samples in Assets Folder" width="1000"/>
 
@@ -48,11 +50,13 @@ RNGNeeds 附带了多种示例，帮助您快速上手并探索插件的众多�
 
     示例是为通用渲染管线（URP）制作的，因此在 URP 项目中无需任何转换即可正确显示。
 
-    **使用内置渲染管线？** 导入示例后，请运行 **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**。它会将 Basic Samples 的材质切换为内置着色器，并为示例灯光设置在内置管线中显示正确的数值。您修改过的灯光会被保留。此命令无法撤销：要切换回 URP，请在 Package Manager 中重新导入示例。这会删除您在示例文件夹中的更改以及添加的文件，因此请先备份。
+    **使用内置渲染管线？** 导入示例后，请运行 **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**。它会先询问您，然后将 Basic Samples 的材质切换为内置着色器，并为示例灯光设置在内置管线中显示正确的数值。您修改过的灯光会被保留。此命令无法撤销：要切换回 URP，请在 Package Manager 中重新导入示例。这会删除您在示例文件夹中的更改以及添加的文件，因此请先备份。
 
-    示例不包含 HDRP 材质。
+    示例不包含 HDRP 材质。在 HDRP 项目中，请使用 HDRP 自带的工具进行转换。
 
     **输入** - 示例同时支持 **Input System** 包和旧版 **Input Manager**，会使用您项目中所用的那一种。
+
+    **TextMesh Pro** - 示例 UI 使用 TextMesh Pro。如果打开示例场景时 Unity 询问是否导入 TMP Essential Resources，请接受导入。
 </Note>
 
 ---
@@ -61,13 +65,23 @@ RNGNeeds 附带了多种示例，帮助您快速上手并探索插件的众多�
 
 RNGNeeds 提供的示例涵盖各种使用场景。欢迎深入研究代码、调整设置，了解各部分的工作原理。这些示例旨在兼具教学性和启发性，为您提供坚实的基础，供您进一步构建。
 
-以下是部分示例的简要介绍：
+以下是您会找到的示例：
 
-- <a href={SamplesDicePlaygroundPage.Link}>{SamplesDicePlaygroundPage.Title}</a> - 模拟各种骰子投掷和组合。
+**Basic Samples**
+
+- <a href={SamplesDicePlaygroundPage.Link}>{SamplesDicePlaygroundPage.Title}</a> - 投掷物理骰子，看看 Pick Count、禁用项目和 Maintain Pick Count 如何运作。
 - <a href={SamplesRandomAudioPage.Link}>{SamplesRandomAudioPage.Title}</a> - 设计具有不同概率的角色响应。
-- <a href={SamplesMonsterSpawnerPage.Link}>{SamplesMonsterSpawnerPage.Title}</a> - 根据概率控制不同怪物的生成。
+- <a href={SamplesMonsterSpawnerPage.Link}>{SamplesMonsterSpawnerPage.Title}</a> - 在玩家所在的位置附近生成怪物，借助概率影响，并在屏幕上显示每个位置的实际几率。
+
+**Intermediate Samples**
+
+- <a href={SamplesAttackManagerPage.Link}>{SamplesAttackManagerPage.Title}</a> - 玩家等级决定 Critical Strike（暴击）的几率，并一步步讲解整个过程。
+- **Card Deck** - 根据配方构建牌组，然后使用可耗尽列表和卡牌堆扩展进行抽牌、洗牌和发牌。
 - **Treasure Chest** - 创建具有不同稀有度等级的模块化战利品表。
-- **Card Deck Builder** - 管理一副牌，支持抽牌、洗牌等操作。
+
+**Advanced Samples**
+
+- **Card Battle** - 一个在编辑器窗口中运行的完整小型卡牌游戏，抽牌堆、手牌和墓地都由 Probability List 构成。
 
 欢迎修改这些示例并将其集成到您自己的项目中。它们的目的是帮助您理解 RNGNeeds 的强大功能和灵活性。
 

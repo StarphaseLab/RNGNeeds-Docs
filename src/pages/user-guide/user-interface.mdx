@@ -43,7 +43,7 @@ This is where your items are displayed in the RNGNeeds Inspector. Each entry pro
 The Header Bar sits at the top of the RNGNeeds Inspector drawer. It's where you make global adjustments and customizations.
 Here, you can see the name of your property displayed next to the Add button, which is used for adding new items to your Probability List.
 
-<ImageX className="w-full h-auto" src={headerBarFull} alt="Header Bar - Full Option Buttons" width="1000"/>
+<ImageX className="w-full h-auto" src={headerBarFull} alt="Header Bar - Full Section Buttons" width="1000"/>
 
 In the left section of the header bar, **Quick Toggles** are located, represented by small rectangular buttons, that allow you to control various display options.
 These include showing or hiding item information on the Stripe, dimming colors, and managing preview bars in the List.
@@ -52,20 +52,20 @@ Learn more about these options on our
 
 Next to the button that shows or hides the list entries is the **Hide Stripe** button, new in v1.2. It hides the Stripe, for lists where you only need the rows. While the Stripe is hidden, the Quick Toggles that only affect the Stripe are hidden too: item index, item info and item percentage on the Stripe (also in the Display Options dropdown), and for depletable lists, the toggle that visualizes depletable items. Click the button again to bring the Stripe back.
 
-Next to the Quick Toggles on the right, there are **Option Buttons**, which expand a sub-section of the drawer for customizing the Theme colors, Stripe height, and Pick controls.
+Next to the Quick Toggles on the right, there are two **Section Buttons**, which expand a sub-section of the drawer: **THEME** for the colors and the Stripe height, and **PICK** for the pick controls.
 
-There are three settings for the appearance of these Option Buttons that you can customize globally in the RNGNeeds
+There are three settings for the appearance of these Section Buttons (**Drawer Section Buttons**) that you can customize globally in the RNGNeeds
 <a href={PreferencesPage.Link + "#preferences-window"}>{PreferencesPage.Title}</a>:
 
 - **Full** - the default setting where the buttons display the name of the section in full.
-- **Compact** - useful if you have limited inspector space. Only the expanded section will display the full name.
-- **Informative** - with this setting, the Option Buttons will display the settings of the section directly within the button.
+- **Compact** - useful if you have limited inspector space. The buttons show only **T** and **P**, and the expanded section displays its full name.
+- **Informative** - with this setting, the Section Buttons will display the settings of the section directly within the button.
 
-<ImageX className="w-full h-auto" src={headerBarCompact} alt="Header Bar - Compact Option Buttons" width="1000"/>
+<ImageX className="w-full h-auto" src={headerBarCompact} alt="Header Bar - Compact Section Buttons" width="1000"/>
 
-<ImageX className="w-full h-auto" src={headerBarInformative} alt="Header Bar - Informative Option Buttons" width="1000"/>
+<ImageX className="w-full h-auto" src={headerBarInformative} alt="Header Bar - Informative Section Buttons" width="1000"/>
 
-With Informative Option Buttons, the color palette, stripe height, and the pick settings are shown within the button. 
+With Informative Section Buttons, the name of the color palette and the pick settings are shown within the buttons. 
 
 <ImageX className="w-full h-auto" src={headerBarInformativePick} alt="Header Bar - Informative Pick Section Button" width="1000"/>
 

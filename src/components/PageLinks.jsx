@@ -34,6 +34,7 @@ export const SamplesOverviewPage = createPage("Overview", "/samples-overview");
 export const SamplesDicePlaygroundPage = createPage("Dice Playground", "/dice-playground");
 export const SamplesRandomAudioPage = createPage("Random Audio", "/random-audio");
 export const SamplesMonsterSpawnerPage = createPage("Monster Spawner", "/monster-spawner");
+export const SamplesAttackManagerPage = createPage("Attack Manager", "/attack-manager");
 export const SamplesTreasureChestPage = createPage("Treasure Chest (WIP)", "/treasure-chest");
 
 export const GuidesOverview = createPage("Overview", "/guides-overview")
@@ -107,7 +108,8 @@ export const sections = [
             SamplesOverviewPage,
             SamplesDicePlaygroundPage,
             SamplesRandomAudioPage,
-            SamplesMonsterSpawnerPage
+            SamplesMonsterSpawnerPage,
+            SamplesAttackManagerPage
         ],
         // Pages that exist in this section but are not listed in the navigation yet.
         hiddenPages: [SamplesTreasureChestPage],

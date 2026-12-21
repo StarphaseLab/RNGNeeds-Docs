@@ -53,8 +53,8 @@ Monster Spawner 示例展示了 **Probability Influence** 系统的用法，该�
 
 让我们仔细看看 `MonsterSpawner` MonoBehaviour 的代码。确定怪物类型、等级以及生成位置的逻辑相当简单直接。
 
-- 首先，从 Monster Types Probability List 中选取一个 `Monster` Scriptable Object。
-- 接下来，代码尝试选取一个 `SpawnLocation` MonoBehaviour 组件。之所以是"尝试"，是因为如果所有生成点都受到最大负向影响，则不会选取并返回任何值。
+- 首先，代码尝试从 Monster Types Probability List 中选取一个 `Monster` Scriptable Object。
+- 接下来，它尝试选取一个 `SpawnLocation` MonoBehaviour 组件。之所以是"尝试"，是因为如果所有生成点都受到最大负向影响，或所有条目都被禁用，则不会选取并返回任何值。`TryPickValue` 会告诉您何时发生这种情况。
 - 然后，在所选位置生成 **Monster Prefab**。
 - 最后，将随机怪物等级和玩家位置发送给 `MonsterController` MonoBehaviour 组件。等级将决定怪物追逐玩家时的速度，并知晓玩家位置。
 
@@ -75,11 +75,11 @@ public class MonsterSpawner : MonoBehaviour
 
     public void SpawnMonster()
     {
-        Monster monster = monsterTypes.PickValue();
-        if (spawnLocations.TryPickValue(out var location) == false) return;
+        // TryPickValue returns false when nothing could be picked
+        if (monsterTypes.TryPickValue(out var monster) == false || monster == null) return;
+        if (spawnLocations.TryPickValue(out var location) == false || location == null) return;
         var monsterObject = location.Spawn(monster.monsterPrefab);
-        var monsterController = monsterObject.GetComponent<MonsterController>();
-        monsterController.SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
+        monsterObject.GetComponent<MonsterController>().SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
     }
 }
 ```
@@ -88,7 +88,7 @@ public class MonsterSpawner : MonoBehaviour
 
 选择内容由设计师在 Inspector 中定义，设计师可以按自己的意愿改变游戏体验。例如，他们可能会选择只从 Center 位置生成 2 级哥布林，从而去除 RNG 元素。通过采纳这种理念，并且如果编程人员也将生成频率暴露给设计师，则可以创建任何类型的生成机制。
 
-请随意在 Play Mode 中进行实验。左键单击以选择 Chancelor（黄色物体），右键单击地面以开始移动。在每个生成点，您将看到两个数字。顶部数字代表传入的负向或正向影响值，范围从 -1 到 1。该值根据玩家与该位置的距离计算得出。底部数字是最终概率，表示怪物在该位置生成的机会。
+请随意在 Play Mode 中进行实验。左键单击以选择 Chancelor（黄色物体），右键单击地面以开始移动。在每个生成点，您将看到两个数字。顶部数字代表传入的负向或正向影响值，范围从 -1 到 1。该值根据玩家与该位置的距离计算得出。底部数字是该位置的实际几率：下一只怪物在这里生成的可能性。影响会分别改变每个位置，因此受影响后的概率加起来不一定是 100%。RNGNeeds 在选取时会对它们进行归一化，底部数字显示的就是归一化后的结果，所以它们加起来始终是 100%。
 
 <ImageX className="w-full h-auto" src={samplesSpawnLocationSpread} alt="Samples Spawn Location Spread" width="1000"/>
 

@@ -3,6 +3,7 @@ import {Note} from "@/components/mdx";
 import {
     CustomizingListsPage,
     SamplesMonsterSpawnerPage,
+    SamplesAttackManagerPage,
     GuideProbabilityInfluence,
     PreferencesPage
 } from "@/components/PageLinks";
@@ -44,6 +45,8 @@ export const description =
 <Note>
     列表中的每个条目都可以被分配其独特的 Influence Provider，从而实现丰富而动态的外部因素交互。这一机制使您能够整合多种影响因素，协同动态地调整概率和结果。无论是玩家的血量、游戏内的时间，还是其他任何游戏状态，您都可以针对每个条目量身定制影响逻辑，以反映这些变化中的条件，带来细腻且响应灵敏的游戏体验。
 </Note>
+
+**实际效果：** <a href={SamplesAttackManagerPage.Link}>{SamplesAttackManagerPage.Title}</a> 示例将 Critical Strike（暴击）的几率与玩家等级挂钩，并在屏幕上带您逐步了解每个环节。
 
 ---
 

@@ -3,6 +3,7 @@ import {Note} from "@/components/mdx";
 import {
     CustomizingListsPage,
     SamplesMonsterSpawnerPage,
+    SamplesAttackManagerPage,
     GuideProbabilityInfluence,
     PreferencesPage
 } from "@/components/PageLinks";
@@ -50,6 +51,8 @@ Probability Influence の本質は、**あらかじめ設定された確率へ�
 <Note>
     リスト内の各アイテムには独自の Influence Provider を割り当てることができ、外部要因の豊かで動的な相互作用を実現します。この設定により、さまざまな影響を組み合わせて確率や結果を動的に調整できます。プレイヤーの体力、時間帯、その他のゲーム状態など、各アイテムへの影響を変化する条件に合わせてカスタマイズし、ニュアンスのあるレスポンシブなゲームプレイ体験を提供できます。
 </Note>
+
+**実際の動きを見てみましょう：** <a href={SamplesAttackManagerPage.Link}>{SamplesAttackManagerPage.Title}</a> サンプルでは、Critical Strike の確率がプレイヤーのレベルに連動します。各ステップを画面上で順に確認できます。
 
 ---
 

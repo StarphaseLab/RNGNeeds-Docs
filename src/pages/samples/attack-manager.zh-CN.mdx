@@ -1,0 +1,56 @@
+import {HeroPattern} from "@/components/HeroPattern";
+import {Note} from "@/components/mdx";
+import {ImageX} from "@/components/ImageX";
+
+import samplesAttackManagerScene from '@/images/screenshots/samples-attack-manager-scene.png';
+import { ProbabilityInfluencePage, TerminologyPage } from "@/components/PageLinks";
+
+export const description =
+    '通过 RNGNeeds 的 Attack Manager 示例，在 Unity 中亲眼看看 Probability Influence 如何运作——玩家等级一步步改变暴击的几率。'
+
+export const translationStatus = 'auto'
+
+<HeroPattern />
+
+# Attack Manager
+
+等级越高，出手越重。Attack Manager 示例在一个可以亲手操作的场景中展示 **Probability Influence**：玩家等级会改变 Critical Strike（暴击）的几率，屏幕会带您走完每一步，从等级一直到最终概率。{{ className: 'lead' }}
+
+---
+
+## 场景 {{ id: 'the-scene' }}
+
+打开 Intermediate Samples 中的 **AttackManager** 场景并进入 Play Mode。按下 **Attack** 选取一种伤害类型，拖动 **Player Level** 滑块即可看到数值变化。高亮的数字会跟随 Critical Strike 走过每一步：
+
+1. **Influence Provider** - `PlayerManager` 组件把玩家等级转换为 -1 到 1 之间的影响值。1 级为 -1，11 级为 0，21 级为 1。
+2. **Influence** - 当前的影响值，从最大负向到最大正向。
+3. **Influence Spread** - Critical Strike 的设计概率为 5%，Spread 范围为 0% 到 25%。影响值会让它的概率在这个范围内移动。
+4. **Normalization** - 受影响后的概率加起来可能不再是 100%，因此列表会对它们进行归一化。结果就是一次攻击选中各伤害类型的几率。
+
+两条概率条对比 **Designed**（设计）概率和 **Resulting**（结果）概率。两条都是满宽，因此您可以看到每一部分是缩小还是变大。概率条下方的线标出上一次选取的结果。
+
+<ImageX className="w-full h-auto" src={samplesAttackManagerScene} alt="Samples Attack Manager Scene" width="1000"/>
+
+---
+
+## 数值 {{ id: 'the-numbers' }}
+
+Damage Type 列表的设计概率为：Normal 50%、Crushing Blow 20%、Stun 15%、Overpower 10%、Critical Strike 5%。
+
+在 11 级时没有影响，所以一切都保持设计值。在 21 级时，Critical Strike 达到 Spread 的上限：它的受影响概率为 25%，整个列表加起来是 120%（表格中的 Total 行会显示这个值）。归一化后，Critical Strike 的结果概率为 25 / 120 = **20.8%**。其他条目的结果概率会下降，尽管它们自己的受影响概率并没有变化。
+
+<Note>
+    这就是 **Influenced**（受影响）概率与 **Resulting**（结果）概率的区别。影响会逐个改变条目，而归一化会把它们重新变成加起来为 100% 的几率。<a href={TerminologyPage.Link}>{TerminologyPage.Title}</a> 页面对这些术语有详细说明。
+</Note>
+
+---
+
+## 动手试试 {{ id: 'try-it' }}
+
+- 点击 **Show List** 选中玩家，Inspector 中就会显示 Damage Type 列表（该按钮只在 Editor 中出现）。修改 Critical Strike 的 Spread 或设计概率，看看数值如何变化。
+- `PlayerAttack` 组件还有第二个列表 **Odds Of Idle Dancing**，它受音乐音量影响：音乐超过 75% 时更容易跳舞，低于时则更少。您可以在 Inspector 中找到它。
+- 在 Play Mode 中所做的更改会在停止后丢失。
+
+要进一步了解影响、Spread 和提供者，请访问 <a href={ProbabilityInfluencePage.Link}>{ProbabilityInfluencePage.Title}</a> 页面。场景中也有指向该页面的链接。
+
+---

@@ -42,9 +42,10 @@ Current version: RNGNeeds 1.2, for Unity 2022.3 or newer (tested up to Unity 6.7
 ## Samples
 
 - [Samples Overview](https://docs.rngneeds.com/samples/samples-overview): How to import and use the included sample scenes; URP by default, with a menu command to switch them to the Built-in Render Pipeline
-- [Dice Playground](https://docs.rngneeds.com/samples/dice-playground): Interactive dice rolling with biased probabilities
+- [Dice Playground](https://docs.rngneeds.com/samples/dice-playground): Interactive dice rolling: pick counts, disabled items and Maintain Pick Count
 - [Random Audio](https://docs.rngneeds.com/samples/random-audio): Probability-driven audio clip selection
-- [Monster Spawner](https://docs.rngneeds.com/samples/monster-spawner): Spawning different monster types with weighted probabilities
+- [Monster Spawner](https://docs.rngneeds.com/samples/monster-spawner): Spawning different monster types with weighted probabilities and probability influence
+- [Attack Manager](https://docs.rngneeds.com/samples/attack-manager): Player level drives the chance of a critical strike: influence, spread and resulting probability step by step
 
 ## Guides
 

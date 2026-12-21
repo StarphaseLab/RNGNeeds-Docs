@@ -9,7 +9,7 @@ import providerInterfacesNoProvider from '@/images/screenshots/provider-interfac
 import providerInterfacesInfoProvider from '@/images/screenshots/provider-interfaces-info-provider.png';
 import providerInterfacesInfoProviderAlt from '@/images/screenshots/provider-interfaces-info-provider-alt.png';
 import providerInterfacesColorProvider from '@/images/screenshots/provider-interfaces-color-provider.png';
-import {PreferencesPage} from "@/components/PageLinks";
+import {PreferencesPage, UserInterfacePage} from "@/components/PageLinks";
 import {ImageX} from "@/components/ImageX";
 export const translationStatus = 'auto'
 export const description =
@@ -29,7 +29,9 @@ Drawer 提供了一套针对显示信息和配色方案的自定义选项，为�
 
 ### Stripe
 
-Drawer 的一大亮点功能是 **Stripe**。这一视觉元素由彩色色块组成，以直观的方式呈现各项概率。您可以通过点击 **STRIPE** 按钮访问 Stripe Options 子菜单，从而调整 Stripe 的高度。此外，这些色块还可以显示额外的条目信息，可通过 Drawer 左侧区域的三个按钮进行切换。
+Drawer 的一大亮点功能是 **Stripe**。这一视觉元素由彩色色块组成，以直观的方式呈现各项概率。您可以通过 **THEME** 区域中的 **Stripe Height** 滑块调整 Stripe 的高度。此外，这些色块还可以显示额外的条目信息，可通过 Drawer 左侧区域的三个按钮进行切换。
+
+某个列表不需要 Stripe？点击标题栏中的 **Hide Stripe** 按钮即可将其隐藏，只作用于 Stripe 的开关也会一并隐藏。详情请参阅 <a href={UserInterfacePage.Link}>{UserInterfacePage.Title}</a> 页面。
 
 <ImageX className="w-full h-auto" src={drawerButtonsInfo} alt="Drawer Buttons - Info" width="1000"/>
 
@@ -83,8 +85,9 @@ Drawer 的一大亮点功能是 **Stripe**。这一视觉元素由彩色色块�
 
 - **Reset Probabilities**：将列表中所有未锁定条目的概率均分。
 - **Reset Settings to Default**：将 Drawer 的设置恢复为偏好设置中的默认值。
-- **Get New Drawer ID**：在复制可能共享 Drawer 设置的对象时非常有用。此操作可确保当前 Drawer 拥有唯一且独立的设置。
-- **Set as Default Settings (!)**：将当前 Drawer 的设置设为偏好设置中的默认值。新建的 Drawer 将继承这些默认值，而之前已初始化的 Drawer 保持不变。
+- **Get New Drawer ID**：在复制可能共享 Drawer 设置的对象时非常有用。此操作可确保当前 Drawer 拥有唯一且独立的设置。在数组或 `List` 中复制的列表会自动获得自己的 ID，并沿用原列表的外观。
+- **Set as Default Settings (!)**：将当前 Drawer 的设置设为偏好设置中的默认值。所有 Drawer 都会遵循这些默认值，但各 Drawer 自己更改过的设置除外。
+- **Switch to IMGUI**：仅在 UI Toolkit Inspector（预览）中可用。关闭预览并恢复经典 Inspector。
 
 ### 高级 Drawer 选项
 
