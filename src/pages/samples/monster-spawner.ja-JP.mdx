@@ -61,8 +61,8 @@ Monster Spawner サンプルは **Probability Influence** システムの使い�
 
 `MonsterSpawner` MonoBehaviour のコードを詳しく見てみましょう。モンスターのタイプ、レベル、スポーン場所を決定するロジックは非常にシンプルです。
 
-- まず、Monster Types Probability List から `Monster` ScriptableObject が選択されます。
-- 次に、`SpawnLocation` MonoBehaviour Component の選択を試みます。すべてのスポーン場所が最大の負の影響を受けている場合、値が選択されない可能性があるため「試み」が必要です。
+- まず、Monster Types Probability List から `Monster` ScriptableObject の選択を試みます。
+- 次に、`SpawnLocation` MonoBehaviour Component の選択を試みます。すべてのスポーン場所が最大の負の影響を受けている場合や、すべてのアイテムが無効な場合は、値が選択されない可能性があるため「試み」が必要です。そうなったときは `TryPickValue` が教えてくれます。
 - そして、**Monster Prefab** が選択された場所にスポーンされます。
 - 最後に、ランダムなモンスターレベルとプレイヤーの位置が `MonsterController` MonoBehaviour Component に送られます。レベルはモンスターがプレイヤーを追いかける速度を定義します。
 
@@ -83,11 +83,11 @@ public class MonsterSpawner : MonoBehaviour
 
     public void SpawnMonster()
     {
-        Monster monster = monsterTypes.PickValue();
-        if (spawnLocations.TryPickValue(out var location) == false) return;
+        // TryPickValue returns false when nothing could be picked
+        if (monsterTypes.TryPickValue(out var monster) == false || monster == null) return;
+        if (spawnLocations.TryPickValue(out var location) == false || location == null) return;
         var monsterObject = location.Spawn(monster.monsterPrefab);
-        var monsterController = monsterObject.GetComponent<MonsterController>();
-        monsterController.SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
+        monsterObject.GetComponent<MonsterController>().SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
     }
 }
 ```
@@ -96,7 +96,7 @@ public class MonsterSpawner : MonoBehaviour
 
 選択内容は Inspector でデザイナーが定義し、ゲームプレイ体験を自由に変更できます。例えば、Center Location からは Level 2 の Goblin のみをスポーンさせることで、RNG の要素を排除することも可能です。この哲学を採用し、コーダーがスポーン頻度もデザイナーに公開すれば、あらゆるタイプのスポーンメカニクスを作成できます。
 
-Play Mode で自由に実験してみてください。左クリックで Chancellor（黄色いオブジェクト）を選択し、右クリックで地面上の移動先を指定します。各スポーン場所には2つの数字が表示されます。上の数字は -1 から 1 の範囲で、プレイヤーとその場所の距離に基づいて計算された受信中の負または正の影響を表します。下の数字は結果としての確率で、その場所にモンスターがスポーンする確率を示します。
+Play Mode で自由に実験してみてください。左クリックで Chancellor（黄色いオブジェクト）を選択し、右クリックで地面上の移動先を指定します。各スポーン場所には2つの数字が表示されます。上の数字は -1 から 1 の範囲で、プレイヤーとその場所の距離に基づいて計算された受信中の負または正の影響を表します。下の数字はその場所の実際の確率で、次のモンスターがそこにスポーンする可能性を示します。Influence は各場所を個別に変えるので、影響を受けた確率（Influenced Probability）の合計が 100% になるとは限りません。RNGNeeds はピックの際にそれらを正規化し、下の数字はその結果を表示しているため、合計は常に 100% になります。
 
 <ImageX className="w-full h-auto" src={samplesSpawnLocationSpread} alt="Samples Spawn Location Spread" width="1000"/>
 

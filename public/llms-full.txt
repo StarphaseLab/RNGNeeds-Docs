@@ -78,7 +78,8 @@ If prompted, make sure all files are checked in the Import Unity Package dialog 
 
 **4. Verify the Installation**<br/>
 After the import is complete, a Welcome Window should pop up.
-It provides handy links to our documentation, a getting started guide, instructions for importing samples, and a direct shortcut to the RNGNeeds preferences window.
+It provides handy links to our documentation, a quick start guide, the samples, the API reference and what's new in this version, instructions for importing samples, and a direct shortcut to the RNGNeeds preferences window.
+You can open it again at any time from **Window &raquo; RNGNeeds &raquo; Welcome Window**.
 
 To verify the installation, open RNGNeeds Preferences Window by either clicking on the shortcut button, or navigate through the Unity Menu:
 
@@ -216,16 +217,16 @@ Learn more about these options on our
 
 Next to the button that shows or hides the list entries is the **Hide Stripe** button, new in v1.2. It hides the Stripe, for lists where you only need the rows. While the Stripe is hidden, the Quick Toggles that only affect the Stripe are hidden too: item index, item info and item percentage on the Stripe (also in the Display Options dropdown), and for depletable lists, the toggle that visualizes depletable items. Click the button again to bring the Stripe back.
 
-Next to the Quick Toggles on the right, there are **Option Buttons**, which expand a sub-section of the drawer for customizing the Theme colors, Stripe height, and Pick controls.
+Next to the Quick Toggles on the right, there are two **Section Buttons**, which expand a sub-section of the drawer: **THEME** for the colors and the Stripe height, and **PICK** for the pick controls.
 
-There are three settings for the appearance of these Option Buttons that you can customize globally in the RNGNeeds
+There are three settings for the appearance of these Section Buttons (**Drawer Section Buttons**) that you can customize globally in the RNGNeeds
 (see related page):
 
 - **Full** - the default setting where the buttons display the name of the section in full.
-- **Compact** - useful if you have limited inspector space. Only the expanded section will display the full name.
-- **Informative** - with this setting, the Option Buttons will display the settings of the section directly within the button.
+- **Compact** - useful if you have limited inspector space. The buttons show only **T** and **P**, and the expanded section displays its full name.
+- **Informative** - with this setting, the Section Buttons will display the settings of the section directly within the button.
 
-With Informative Option Buttons, the color palette, stripe height, and the pick settings are shown within the button.
+With Informative Section Buttons, the name of the color palette and the pick settings are shown within the buttons.
 
 The **Pick** button provides a concise overview of the list's selection logic, clearly displaying the current settings without the need to open the **Pick** section:
 
@@ -1311,6 +1312,8 @@ The game designer then decides how to apply this information, assigning these pr
 > **Note:**
     Each item within the list can be assigned its own unique Influence Provider, allowing for a rich and dynamic interplay of external factors. This setup enables you to incorporate a variety of influences that work in concert to dynamically adjust the probabilities and outcomes. Whether it's the player's health, the time of day, or any other game state, you can tailor the influence on each item to reflect these changing conditions, offering a nuanced and responsive gameplay experience.
 
+**See it in action:** the (see related page) sample ties the chance of a Critical Strike to the player's level, and walks you through each step on screen.
+
 ---
 
 ## Influence & Spread
@@ -2176,7 +2179,9 @@ The drawer offers a suite of customization options for both display information 
 
 ### The Stripe
 
-A standout feature of the drawer is the **Stripe**. This visual element consists of colored blocks that represent probabilities in an intuitive manner. You can adjust the height of the stripe via the Stripe Options sub-menu, accessible by clicking the **STRIPE** button. Moreover, these blocks can display additional item information, which can be toggled using the three buttons on the left section of the drawer.
+A standout feature of the drawer is the **Stripe**. This visual element consists of colored blocks that represent probabilities in an intuitive manner. You can adjust the height of the stripe with the **Stripe Height** slider, found in the **THEME** section. Moreover, these blocks can display additional item information, which can be toggled using the three buttons on the left section of the drawer.
+
+Don't need the Stripe for a list? The **Hide Stripe** button in the header hides it, along with the toggles that only affect it. See the (see related page) page for details.
 
 > **Note:**
     It's worth noting that information might be hidden for narrower blocks on the stripe. However, a mouse-over highlight still establishes a visual link between list items and their stripe representation. Hovering over a block or item will highlight both.
@@ -2219,8 +2224,9 @@ Dive deeper into customization with the drawer's Additional Options Sub-menu. Ac
 
 - **Reset Probabilities**: Evens out the probabilities for all unlocked items in the list.
 - **Reset Settings to Default**: Reverts the drawer's settings to the default values found in Preferences.
-- **Get New Drawer ID**: Useful when duplicating objects that might share drawer settings. This action ensures the current drawer has a unique, independent setting.
-- **Set as Default Settings (!)**: This will set the current drawer's settings as the default in Preferences. New drawers will inherit these defaults, while previously initialized drawers remain unchanged.
+- **Get New Drawer ID**: Useful when duplicating objects that might share drawer settings. This action ensures the current drawer has a unique, independent setting. A list duplicated inside an array or a `List` gets its own ID automatically, starting from the original's look.
+- **Set as Default Settings (!)**: This will set the current drawer's settings as the default in Preferences. Every drawer follows the defaults, except for the settings it has changed itself.
+- **Switch to IMGUI**: Only in the UI Toolkit inspector (preview). Turns the preview off and brings back the classic inspector.
 
 ### Advanced Drawer Options
 
@@ -2351,7 +2357,7 @@ RNGNeeds now has a second inspector built with UI Toolkit. It looks and works li
 
 - **Turn it on:** Edit &raquo; Preferences &raquo; RNGNeeds &raquo; **UI Toolkit Inspector (Preview)**. Open Inspectors switch right away.
 - **Switch back at any time:** with the preview on, the Cog panel has a **Switch to IMGUI** button. Hovering the Cog shows which inspector you're using.
-- **Long lists:** dragging the stripe of a 500-item list stays responsive (about 5 ms per step, compared with about 100 ms in IMGUI).
+- **Long lists:** dragging the stripe of a long list stays smooth and responsive.
 - **Odin Inspector:** the preview isn't available with Odin installed. Odin users keep the classic inspector.
 - **Known limit:** objects with many lists take longer to appear than in IMGUI.
 - This is a preview. Please let us know what feels different from the classic inspector.
@@ -2682,18 +2688,22 @@ Click on the arrow next to RNGNeeds to expand the details. You'll find an "Impor
 
 **Step 4: Locate Samples in Assets Folder**
 
-Once the samples are imported, you'll find them in the Assets folder of your project. You can now explore and experiment with them as you wish.
+Once the samples are imported, you'll find them in the Assets folder of your project, under `Samples/RNGNeeds/<version>`. You can now explore and experiment with them as you wish.
+
+Each RNGNeeds version imports its samples into its own folder. When you update, remove the older sample folder before importing the new samples, or let Package Manager replace them.
 
 > **Note:**
     **Render Pipelines**
 
     The samples are made for the Universal Render Pipeline (URP), so they look right in a URP project without any conversion.
 
-    **Using the Built-in Render Pipeline?** After importing the samples, run **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**. It switches the materials of the Basic Samples to Built-in shaders and gives the sample lights values that look right in Built-in. Lights you have changed are kept. The command can't be undone: to go back to URP, reimport the samples in Package Manager. That deletes your changes and any files you added to the sample folders, so back them up first.
+    **Using the Built-in Render Pipeline?** After importing the samples, run **Tools &raquo; RNGNeeds &raquo; Samples &raquo; Use Built-in Materials and Lights**. It asks before it starts, then switches the materials of the Basic Samples to Built-in shaders and gives the sample lights values that look right in Built-in. Lights you have changed are kept. The command can't be undone: to go back to URP, reimport the samples in Package Manager. That deletes your changes and any files you added to the sample folders, so back them up first.
 
-    The samples don't include HDRP materials.
+    The samples don't include HDRP materials. In an HDRP project, convert them with HDRP's own tools.
 
     **Input** - The samples work with both the **Input System** package and the legacy **Input Manager**, whichever your project uses.
+
+    **TextMesh Pro** - The sample UI uses TextMesh Pro. If Unity asks to import the TMP Essential Resources when you open a sample scene, accept it.
 
 ---
 
@@ -2702,13 +2712,23 @@ Once the samples are imported, you'll find them in the Assets folder of your pro
 The samples provided with RNGNeeds cover various use cases and scenarios. Feel free to dive into the code, tweak settings, and see how everything works.
 These samples are designed to be both educational and inspirational, giving you a solid foundation to build upon.
 
-Here's a brief overview of some of the samples you'll find:
+Here's what you'll find:
 
-- (see related page) - Simulate various dice rolls and combinations.
+**Basic Samples**
+
+- (see related page) - Roll physical dice and see how pick counts, disabled items and Maintain Pick Count work.
 - (see related page) - Design character responses with varying probability.
-- (see related page) - Control the spawning of different monsters based on probabilities.
+- (see related page) - Spawn monsters where the player is, with probability influence and each location's actual chance on screen.
+
+**Intermediate Samples**
+
+- (see related page) - The player's level drives the chance of a Critical Strike, explained step by step.
+- **Card Deck** - Build a deck from recipes, then draw, shuffle and deal with depletable lists and the card deck extensions.
 - **Treasure Chest** - Create modular loot tables with different rarity levels.
-- **Card Deck Builder** - Manage a deck of cards with draw, shuffle, and other operations.
+
+**Advanced Samples**
+
+- **Card Battle** - A complete little card game in an editor window, with draw piles, hands and graveyards made from probability lists.
 
 Feel free to modify these samples and integrate them into your own projects. They're here to help you understand the power and flexibility of RNGNeeds.
 
@@ -2749,12 +2769,13 @@ Whether you're looking to create a tabletop game or just want to experiment with
 
 ## The Die (Scriptable Object)
 
-Inside the **/Dice** folder, you'll find several `Die` Scriptable Objects, such as 1D6, 2D4, etc.
+Inside the **/Dice** folder, you'll find several `Die` Scriptable Objects, such as 1D6, 1D6 Fair, 2D4 and 1D10 Biased.
 You can modify these to create dice with specific behaviors, or you can create your own Dice by going to **Create » RNGNeeds » Dice Playground » Die**.
 
 ## The Dice Roller (Scriptable Object)
 
 Also in the folder, you'll discover a `Dice Roller` Scriptable Object. This handy tool features a special inspector, allowing you to drag your created dice and roll them.
+Its six-sided rolls use **1D6 Fair**, a die with every side enabled, so each roll has a result.
 The Dice Roller will display how each die rolled and will sum the rolls as well. You can integrate this system into your own project and start using it.
 Just ask the DiceRoller to `.RollDice()`, and it will return an `int` with the sum of the rolls.
 
@@ -2770,7 +2791,7 @@ Just ask the DiceRoller to `.RollDice()`, and it will return an `int` with the s
 ## Dice Playground (Scene)
 
 Last but certainly not least, you'll find a **DicePlayground scene**. This is a deterministic dice roller simulator, designed to work with the Die objects.
-Enter Play Mode and click the Roll Dice button. The dice will physically roll onto the surface with a predetermined result - you'll see the outcome before they enter the frame.
+Enter Play Mode and click **Roll 10 Dice**. The dice will physically roll onto the surface with a predetermined result - RNGNeeds picks the values first, then the dice land on them.
 
 This is achieved by simulating the physics of the roll, determining which side the simulated dice landed on, then rotating the material so that when the roll happens in real time,
 the resulting side will end facing up. While this simulation sample goes beyond the reach of RNGNeeds - our plugin merely provides the RNG aspect,
@@ -2780,15 +2801,22 @@ or the roll - we felt that a deterministic dice roller example would be a fun an
     If you want to experiment with a biased 6-sided die using the deterministic simulation, navigate to the **DICE THROWER** GameObject in the DicePlayground scene.
     Find the attached `DiceSimulator` script and assign your custom 6-sided die.
 
-**Pick Counts and Disabled Items** - by default, the assigned `1D6` die has only a single enabled item in the list - the side **one**. This means that the list will only pick that value, if the chances are right - based on its probability.
-If the random pick would have selected a disabled item, for example, the side six, the pick would be unsuccessful and would have returned nothing. This is where `Maintain Pick Count` feature comes into play.
+### Pick Counts and Disabled Items
 
-In the scene, you can control how many dice are rolled with a slider. You can also control whether the selection should respect the desired pick count - by enabling or disabling the **Maintain Pick Count** toggle.
-If disabled, the actual number of rolled dice will be lower - just the ones that make it through the selection.
+The scene is a small hands-on lesson, with on-screen steps to follow. Its `1D6` die has only side **1** enabled, at 40%. The other sides are disabled, but they're still in the list, so they can be picked.
+
+1. **Roll 10 Dice** a few times. When a disabled side is picked, the pick is ignored and shown as an **X**, so you get fewer dice than you asked for - about four on average.
+2. Turn on **Maintain Pick Count** and roll again. The selection now continues until it reaches the desired pick count: ten 1s.
+3. Click **Show Die** to open the die in the Inspector, enable more sides and try both options. The die opens with its Pick section expanded.
+
+Changes to the die are kept, even in Play Mode. **Reset Die** brings back its sides, odds and Maintain Pick Count, and you can undo it. The slider sets how many dice to roll.
+
+> **Note:**
+    The scene picks the dice one by one with `TryPickValue`, so it can show which picks were ignored. `PickValues(10)` has the same chances, but it only returns the successful picks.
 
 You can learn more about pick counts on the
 (see related page) page, and how disabled items work on the
-(see related page) page.
+(see related page) page. The on-screen panel links there too.
 
 > **Note:**
     ***Please note:*** the dice simulator currently works with 6-sided dice only. However, we designed the simulator to be extensible.
@@ -2889,8 +2917,8 @@ While playing the mini-game, try moving the handles to change the degree of infl
 
 Take a closer look at the `MonsterSpawner` MonoBehaviour code. The logic for determining the monster type, its level, and where to spawn it is quite straightforward.
 
-- First, a `Monster` Scriptable Object is selected from the Monster Types Probability List.
-- Next, the code attempts to select a `SpawnLocation` MonoBehaviour Component. The "attempt" is necessary because if all the spawn locations have maximum negative influence, no value would be picked and returned.
+- First, the code attempts to select a `Monster` Scriptable Object from the Monster Types Probability List.
+- Next, it attempts to select a `SpawnLocation` MonoBehaviour Component. The "attempt" is necessary because if all the spawn locations have maximum negative influence, or all items are disabled, no value would be picked and returned. `TryPickValue` tells you when that happens.
 - Then, the **Monster Prefab** is spawned at the selected location.
 - Finally, a random monster level and the player's location are sent to the `MonsterController` MonoBehaviour Component. The level will define the monster's speed at which it will chase the player, knowing its location.
 
@@ -2911,11 +2939,11 @@ InvokeRepeating(nameof(SpawnMonster), .5f, .5f);
 
     public void SpawnMonster()
     {
-Monster monster = monsterTypes.PickValue();
-if (spawnLocations.TryPickValue(out var location) == false) return;
+// TryPickValue returns false when nothing could be picked
+if (monsterTypes.TryPickValue(out var monster) == false || monster == null) return;
+if (spawnLocations.TryPickValue(out var location) == false || location == null) return;
 var monsterObject = location.Spawn(monster.monsterPrefab);
-var monsterController = monsterObject.GetComponent<MonsterController>();
-monsterController.SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
+monsterObject.GetComponent<MonsterController>().SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
     }
 }
 ```
@@ -2924,7 +2952,7 @@ monsterController.SetStatsByLevel(monsterLevels.PickValue(), playerLocation);
 
 The content of the selection is defined in the inspector by the designer, who has the ability to change the gameplay experience as they wish. For instance, they might choose to spawn only Level 2 Goblins from the Center Location, thereby removing the RNG aspect. By adopting this philosophy, and if the coder also exposes the spawn frequency to the designer, any type of spawn mechanic can be created.
 
-Feel free to experiment in Play Mode. Left-click to select Chancelor (the yellow object), and right-click on the ground to initiate movement. In each spawn location, you'll see two numbers. The top number represents the incoming negative or positive influence, ranging from -1 to 1. This value is calculated based on the player's distance to that location. The bottom number is the resulting probability, indicating the chance that a monster will spawn at this location.
+Feel free to experiment in Play Mode. Left-click to select Chancelor (the yellow object), and right-click on the ground to initiate movement. In each spawn location, you'll see two numbers. The top number represents the incoming negative or positive influence, ranging from -1 to 1. This value is calculated based on the player's distance to that location. The bottom number is the location's actual chance: how likely the next monster is to spawn there. Influence changes each location on its own, so the influenced probabilities don't have to add up to 100%. RNGNeeds normalizes them when it picks, and the bottom numbers show that result, so together they always add up to 100%.
 
 You can change the `MonsterSpawner` Component's settings, probabilities, or influences on the fly. By dragging the spread slider handles, you can set the limits on how influence alters the probabilities.
 
@@ -2933,6 +2961,49 @@ If you take a closer look at the center location, you might notice that its spre
 > **Note:**
     To learn more about this concept, its philosophy and details of usage, please visit the
     (see related page) page.
+
+---
+---
+
+Source: https://docs.rngneeds.com/samples/attack-manager
+
+# Attack Manager
+
+Level up, hit harder. The Attack Manager sample shows **Probability Influence** in a scene you can play with: the player's level changes the chance of a Critical Strike, and the screen walks you through every step, from the level to the final odds.
+
+---
+
+## The Scene
+
+Open the **AttackManager** scene from the Intermediate Samples and enter Play Mode. Press **Attack** to pick a damage type, and move the **Player Level** slider to watch the numbers change. The highlighted numbers follow the Critical Strike through each step:
+
+1. **Influence Provider** - the `PlayerManager` component turns the player's level into an influence between -1 and 1. Level 1 is -1, level 11 is 0 and level 21 is 1.
+2. **Influence** - the current influence, from maximum negative to maximum positive.
+3. **Influence Spread** - Critical Strike is designed at 5%, and its spread goes from 0% to 25%. The influence moves its probability within that range.
+4. **Normalization** - the influenced probabilities may no longer add up to 100%, so the list normalizes them. The result is the chance that an attack picks each damage type.
+
+Two bars compare the **Designed** and **Resulting** probabilities. Both are full width, so you can see each part shrink or grow. The line under the bar marks the last pick.
+
+---
+
+## The Numbers
+
+The Damage Type list is designed as Normal 50%, Crushing Blow 20%, Stun 15%, Overpower 10% and Critical Strike 5%.
+
+At level 11 there's no influence, so everything stays as designed. At level 21, Critical Strike reaches the top of its spread: its influenced probability is 25%, and the list adds up to 120% (the table's Total row shows it). After normalization, Critical Strike's resulting probability is 25 / 120 = **20.8%**. The other items' resulting probabilities go down, although their own influenced probabilities didn't change.
+
+> **Note:**
+    This is the difference between **Influenced** and **Resulting** probability. Influence changes items one by one, and normalization turns them back into chances that add up to 100%. The (see related page) page explains the terms.
+
+---
+
+## Try It
+
+- Click **Show List** to select the player, so the Inspector shows the Damage Type list (the button is only there in the Editor). Change the spread of Critical Strike, or the designed probabilities, and watch the numbers.
+- The `PlayerAttack` component has a second list, **Odds Of Idle Dancing**, influenced by the music level: dancing gets likelier above 75% music and rarer below. You'll find it in the Inspector.
+- Changes made in Play Mode are lost when you stop.
+
+To learn more about influence, spread and providers, visit the (see related page) page. The scene links there too.
 
 ---
 ---

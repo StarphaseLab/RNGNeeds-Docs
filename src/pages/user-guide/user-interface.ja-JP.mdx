@@ -43,7 +43,7 @@ RNGNeeds Inspectorでアイテムが表示されるセクションです。各�
 Header Barは、RNGNeeds Inspector drawerの上部に配置されています。ここでグローバルな調整やカスタマイズを行います。
 プロパティ名がAddボタンの隣に表示され、そのボタンでProbability Listへ新しいアイテムを追加できます。
 
-<ImageX className="w-full h-auto" src={headerBarFull} alt="Header Bar - Full Option Buttons" width="1000"/>
+<ImageX className="w-full h-auto" src={headerBarFull} alt="Header Bar - Full Section Buttons" width="1000"/>
 
 Header Barの左側には**Quick Toggles**があり、小さな長方形のボタンで表示オプションをコントロールします。Stripe上のアイテム情報の表示・非表示、色の暗転、Listのプレビューバーの管理などが含まれます。
 これらのオプションの詳細については、ドキュメントの
@@ -51,20 +51,20 @@ Header Barの左側には**Quick Toggles**があり、小さな長方形のボ�
 
 リストのエントリーを表示・非表示にするボタンの隣には、v1.2で追加された**Hide Stripe**ボタンがあります。行だけが必要なリストでStripeを非表示にできます。Stripeが非表示の間は、Stripeにだけ関係するQuick Togglesも非表示になります。Stripe上のアイテムのインデックス、情報、パーセンテージ（Display Optionsドロップダウン内も同様）と、消耗リストの場合は消耗アイテムを視覚化するトグルです。もう一度ボタンをクリックするとStripeが表示されます。
 
-Quick Togglesの右隣には**Option Buttons**があり、Theme colors、Stripe height、Pick controlsをカスタマイズするためのサブセクションを展開します。
+Quick Togglesの右隣には2つの**Section Buttons**があり、drawerのサブセクションを展開します。**THEME**は色とStripeの高さ、**PICK**はPickの設定用です。
 
-これらのOption Buttonsの表示に関する設定は、RNGNeedsの
+これらのSection Buttons（**Drawer Section Buttons**）の表示に関する設定は、RNGNeedsの
 <a href={PreferencesPage.Link + "#preferences-window"}>{PreferencesPage.Title}</a>でグローバルに3種類カスタマイズできます：
 
 - **Full** - デフォルト設定で、ボタンにセクション名が完全に表示されます。
-- **Compact** - Inspectorのスペースが限られている場合に便利です。展開されたセクションのみフルネームが表示されます。
-- **Informative** - この設定では、Option Buttonsにそのセクションの設定が直接表示されます。
+- **Compact** - Inspectorのスペースが限られている場合に便利です。ボタンには**T**と**P**だけが表示され、展開されたセクションにはフルネームが表示されます。
+- **Informative** - この設定では、Section Buttonsにそのセクションの設定が直接表示されます。
 
-<ImageX className="w-full h-auto" src={headerBarCompact} alt="Header Bar - Compact Option Buttons" width="1000"/>
+<ImageX className="w-full h-auto" src={headerBarCompact} alt="Header Bar - Compact Section Buttons" width="1000"/>
 
-<ImageX className="w-full h-auto" src={headerBarInformative} alt="Header Bar - Informative Option Buttons" width="1000"/>
+<ImageX className="w-full h-auto" src={headerBarInformative} alt="Header Bar - Informative Section Buttons" width="1000"/>
 
-Informative Option Buttonsでは、カラーパレット、Stripeの高さ、Pick設定がボタン内に表示されます。
+Informative Section Buttonsでは、カラーパレットの名前とPick設定がボタン内に表示されます。
 
 <ImageX className="w-full h-auto" src={headerBarInformativePick} alt="Header Bar - Informative Pick Section Button" width="1000"/>
 

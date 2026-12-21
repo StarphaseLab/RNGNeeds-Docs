@@ -1,0 +1,51 @@
+import {HeroPattern} from "@/components/HeroPattern";
+import {Note} from "@/components/mdx";
+import { ProbabilityInfluencePage, TerminologyPage } from "@/components/PageLinks";
+
+export const translationStatus = 'auto'
+
+export const description =
+    'RNGNeeds の Attack Manager サンプルで、Unity での Probability Influence の動きを確かめましょう。プレイヤーのレベルが Critical Strike の確率を変える様子を、ステップごとに見ていきます。'
+
+<HeroPattern />
+
+# Attack Manager
+
+レベルが上がれば、攻撃も強くなる。Attack Manager サンプルでは、実際に触れるシーンで **Probability Influence** の仕組みを紹介します。プレイヤーのレベルによって Critical Strike の確率が変わり、レベルから最終的なオッズまでの各ステップを画面上で順に確認できます。 {{ className: 'lead' }}
+
+---
+
+## シーン {{ id: 'the-scene' }}
+
+Intermediate Samples の **AttackManager** シーンを開き、Play Mode に入ります。**Attack** を押すとダメージタイプがピックされます。**Player Level** スライダーを動かすと、数字が変わる様子を確認できます。ハイライトされた数字は、各ステップでの Critical Strike の値を示しています。
+
+1. **Influence Provider** - `PlayerManager` コンポーネントが、プレイヤーのレベルを -1 から 1 の Influence に変換します。レベル 1 で -1、レベル 11 で 0、レベル 21 で 1 になります。
+2. **Influence** - 現在の Influence です。最大の負の影響から最大の正の影響までの値をとります。
+3. **Influence Spread** - Critical Strike は 5% で設計されていて、Spread は 0% から 25% までです。Influence によって、確率がこの範囲内で動きます。
+4. **Normalization（正規化）** - 影響を受けた確率は、合計が 100% にならないことがあるため、リストがそれらを正規化します。その結果が、攻撃で各ダメージタイプがピックされる確率です。
+
+2本のバーで、**Designed**（設計された確率）と **Resulting**（結果としての確率）を比べられます。どちらも全幅で表示されるので、各部分が縮んだり広がったりする様子がわかります。バーの下の線は、最後にピックされたものを示します。
+
+---
+
+## 数字で見る {{ id: 'the-numbers' }}
+
+Damage Type リストは、Normal 50%、Crushing Blow 20%、Stun 15%、Overpower 10%、Critical Strike 5% で設計されています。
+
+レベル 11 では Influence がないので、すべて設計どおりのままです。レベル 21 では、Critical Strike が Spread の上限に達します。影響を受けた確率は 25% になり、リストの合計は 120% になります（テーブルの Total 行で確認できます）。正規化すると、Critical Strike の結果としての確率は 25 / 120 = **20.8%** です。ほかのアイテムは、影響を受けた確率自体は変わっていませんが、結果としての確率は下がります。
+
+<Note>
+    これが **Influenced**（影響を受けた）確率と **Resulting**（結果としての）確率の違いです。Influence はアイテムを1つずつ変え、正規化によって合計 100% の確率に戻されます。用語については <a href={TerminologyPage.Link}>{TerminologyPage.Title}</a> ページで説明しています。
+</Note>
+
+---
+
+## 試してみよう {{ id: 'try-it' }}
+
+- **Show List** をクリックするとプレイヤーが選択され、Inspector に Damage Type リストが表示されます（このボタンは Editor でのみ表示されます）。Critical Strike の Spread や設計された確率を変えて、数字の変化を見てみましょう。
+- `PlayerAttack` コンポーネントには、音楽のレベルで影響を受ける2つ目のリスト **Odds Of Idle Dancing** もあります。音楽が 75% を超えるとダンスしやすくなり、それを下回るとダンスしにくくなります。Inspector で確認してみてください。
+- Play Mode 中の変更は、停止すると元に戻ります。
+
+Influence、Spread、Provider について詳しくは、<a href={ProbabilityInfluencePage.Link}>{ProbabilityInfluencePage.Title}</a> ページをご覧ください。シーンからもリンクしています。
+
+---
