@@ -9,7 +9,7 @@ import providerInterfacesNoProvider from '@/images/screenshots/provider-interfac
 import providerInterfacesInfoProvider from '@/images/screenshots/provider-interfaces-info-provider.png';
 import providerInterfacesInfoProviderAlt from '@/images/screenshots/provider-interfaces-info-provider-alt.png';
 import providerInterfacesColorProvider from '@/images/screenshots/provider-interfaces-color-provider.png';
-import {PreferencesPage} from "@/components/PageLinks";
+import {PreferencesPage, UserInterfacePage} from "@/components/PageLinks";
 import {ImageX} from "@/components/ImageX";
 export const description =
     'Customize the appearance and behavior of RNGNeeds Probability Lists in the Unity Inspector — color palettes, drawer options, and provider interface extensions.'
@@ -29,7 +29,9 @@ The drawer offers a suite of customization options for both display information 
 
 ### The Stripe
 
-A standout feature of the drawer is the **Stripe**. This visual element consists of colored blocks that represent probabilities in an intuitive manner. You can adjust the height of the stripe via the Stripe Options sub-menu, accessible by clicking the **STRIPE** button. Moreover, these blocks can display additional item information, which can be toggled using the three buttons on the left section of the drawer.
+A standout feature of the drawer is the **Stripe**. This visual element consists of colored blocks that represent probabilities in an intuitive manner. You can adjust the height of the stripe with the **Stripe Height** slider, found in the **THEME** section. Moreover, these blocks can display additional item information, which can be toggled using the three buttons on the left section of the drawer.
+
+Don't need the Stripe for a list? The **Hide Stripe** button in the header hides it, along with the toggles that only affect it. See the <a href={UserInterfacePage.Link}>{UserInterfacePage.Title}</a> page for details.
 
 <ImageX className="w-full h-auto" src={drawerButtonsInfo} alt="Drawer Buttons - Info" width="1000"/>
 
@@ -84,8 +86,9 @@ Dive deeper into customization with the drawer's Additional Options Sub-menu. Ac
 
 - **Reset Probabilities**: Evens out the probabilities for all unlocked items in the list.
 - **Reset Settings to Default**: Reverts the drawer's settings to the default values found in Preferences.
-- **Get New Drawer ID**: Useful when duplicating objects that might share drawer settings. This action ensures the current drawer has a unique, independent setting.
-- **Set as Default Settings (!)**: This will set the current drawer's settings as the default in Preferences. New drawers will inherit these defaults, while previously initialized drawers remain unchanged.
+- **Get New Drawer ID**: Useful when duplicating objects that might share drawer settings. This action ensures the current drawer has a unique, independent setting. A list duplicated inside an array or a `List` gets its own ID automatically, starting from the original's look.
+- **Set as Default Settings (!)**: This will set the current drawer's settings as the default in Preferences. Every drawer follows the defaults, except for the settings it has changed itself.
+- **Switch to IMGUI**: Only in the UI Toolkit inspector (preview). Turns the preview off and brings back the classic inspector.
 
 ### Advanced Drawer Options
 

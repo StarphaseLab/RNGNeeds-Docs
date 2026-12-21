@@ -1,0 +1,49 @@
+import {HeroPattern} from "@/components/HeroPattern";
+import {Note} from "@/components/mdx";
+import { ProbabilityInfluencePage, TerminologyPage } from "@/components/PageLinks";
+
+export const description =
+    'See probability influence at work in Unity with the RNGNeeds Attack Manager sample — player level drives the chance of a critical strike, step by step.'
+
+<HeroPattern />
+
+# Attack Manager
+
+Level up, hit harder. The Attack Manager sample shows **Probability Influence** in a scene you can play with: the player's level changes the chance of a Critical Strike, and the screen walks you through every step, from the level to the final odds. {{ className: 'lead' }}
+
+---
+
+## The Scene
+
+Open the **AttackManager** scene from the Intermediate Samples and enter Play Mode. Press **Attack** to pick a damage type, and move the **Player Level** slider to watch the numbers change. The highlighted numbers follow the Critical Strike through each step:
+
+1. **Influence Provider** - the `PlayerManager` component turns the player's level into an influence between -1 and 1. Level 1 is -1, level 11 is 0 and level 21 is 1.
+2. **Influence** - the current influence, from maximum negative to maximum positive.
+3. **Influence Spread** - Critical Strike is designed at 5%, and its spread goes from 0% to 25%. The influence moves its probability within that range.
+4. **Normalization** - the influenced probabilities may no longer add up to 100%, so the list normalizes them. The result is the chance that an attack picks each damage type.
+
+Two bars compare the **Designed** and **Resulting** probabilities. Both are full width, so you can see each part shrink or grow. The line under the bar marks the last pick.
+
+---
+
+## The Numbers
+
+The Damage Type list is designed as Normal 50%, Crushing Blow 20%, Stun 15%, Overpower 10% and Critical Strike 5%.
+
+At level 11 there's no influence, so everything stays as designed. At level 21, Critical Strike reaches the top of its spread: its influenced probability is 25%, and the list adds up to 120% (the table's Total row shows it). After normalization, Critical Strike's resulting probability is 25 / 120 = **20.8%**. The other items' resulting probabilities go down, although their own influenced probabilities didn't change.
+
+<Note>
+    This is the difference between **Influenced** and **Resulting** probability. Influence changes items one by one, and normalization turns them back into chances that add up to 100%. The <a href={TerminologyPage.Link}>{TerminologyPage.Title}</a> page explains the terms.
+</Note>
+
+---
+
+## Try It
+
+- Click **Show List** to select the player, so the Inspector shows the Damage Type list (the button is only there in the Editor). Change the spread of Critical Strike, or the designed probabilities, and watch the numbers.
+- The `PlayerAttack` component has a second list, **Odds Of Idle Dancing**, influenced by the music level: dancing gets likelier above 75% music and rarer below. You'll find it in the Inspector.
+- Changes made in Play Mode are lost when you stop.
+
+To learn more about influence, spread and providers, visit the <a href={ProbabilityInfluencePage.Link}>{ProbabilityInfluencePage.Title}</a> page. The scene links there too.
+
+---
